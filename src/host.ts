@@ -245,13 +245,18 @@ async function showLeaderboard(): Promise<void> {
   );
   const last = isLastQuestion(currentIndex);
   el("lb-title").textContent = last ? "Final standings" : flat[currentIndex].roundName;
+  const medals: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" };
   el("lb-list").innerHTML = players
-    .map(
-      (p, i) =>
-        `<li><span class="rank">${i + 1}</span><span class="who">${escapeHtml(
-          p.name
-        )}</span><span class="pts">${p.score}</span></li>`
-    )
+    .map((p, i) => {
+      const place = i + 1;
+      const medal = medals[place];
+      const rank = medal
+        ? `<span class="rank medal">${medal}</span>`
+        : `<span class="rank">${place}</span>`;
+      return `<li${medal ? ` class="top-${place}"` : ""}>${rank}<span class="who">${escapeHtml(
+        p.name
+      )}</span><span class="pts">${p.score}</span></li>`;
+    })
     .join("");
   el("lb-next").textContent = last ? "Show podium 🏆" : "Next round →";
   show("leaderboard");
