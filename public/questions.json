@@ -204,7 +204,7 @@
         { "q": "Which brand's logo is this?", "image": "logos/amex-hidden.png", "revealImage": "logos/amex-full.png", "options": ["American Express", "Trojan", "Caesars", "Spartan"], "answer": 0 },
         { "q": "Which brand's logo is this?", "image": "logos/pandora-hidden.jpg", "revealImage": "logos/pandora-full.jpg", "options": ["Pandora", "Swarovski", "Tiffany & Co.", "Claire's"], "answer": 0 },
         { "q": "Which brand's logo is this?", "image": "logos/costa-hidden.png", "revealImage": "logos/costa-full.jpg", "options": ["Costa Coffee", "Nescafé", "Kenco", "Carte Noire"], "answer": 0 },
-        { "q": "Which brand's logo is this?", "image": "logos/marks-spencer-hidden.png", "revealImage": "logos/marks-spencer-full.png", "options": ["Marks & Spencer", "Pep&Co", "Ben & Jerry's", "Mamas & Papas"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/marks-spencer-hidden.png", "revealImage": "logos/marks-spencer-full.png", "options": ["Marks & Spencer", "Pep&Co", "Dolce & Gabbana", "Mamas & Papas"], "answer": 0 },
         { "q": "Which brand's logo is this?", "image": "logos/sephora-hidden.jpg", "revealImage": "logos/sephora-full.jpg", "options": ["Sephora", "MAC", "Lush", "The Body Shop"], "answer": 0 },
         { "q": "Which brand's logo is this?", "image": "logos/douwe-egberts-hidden.png", "revealImage": "logos/douwe-egberts-full.png", "options": ["Douwe Egberts", "Dean & Elliot", "Draper & Ellis", "Dunn & Everett"], "answer": 0 },
         { "q": "Which brand's logo is this?", "image": "logos/post-office-hidden.png", "revealImage": "logos/post-office-full.png", "options": ["Post Office", "Fisher-Price", "Motorola", "KitKat"], "answer": 0 },
