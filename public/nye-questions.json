@@ -4,8 +4,16 @@
     {
       "name": "Round 1 — General Knowledge 2026 🌍",
       "questions": [
-        { "q": "PLACEHOLDER — 2026 general knowledge question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
-        { "q": "PLACEHOLDER — 2026 general knowledge question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+        { "q": "After Keir Starmer resigned, who became UK Prime Minister in 2026?", "options": ["Andy Burnham", "Wes Streeting", "Rachel Reeves", "Angela Rayner"], "answer": 0 },
+        { "q": "Which baby monkey went viral worldwide in 2026, famous for cuddling a stuffed IKEA orangutan?", "options": ["Punch", "Moo Deng", "Pesto", "Jimothy"], "answer": 0 },
+        { "q": "England reached the 2026 World Cup semi-final — who knocked them out with a late comeback?", "options": ["Argentina", "Spain", "France", "Brazil"], "answer": 0 },
+        { "q": "Who became the youngest-ever Formula 1 World Champion in 2026?", "options": ["Kimi Antonelli", "Lando Norris", "Oscar Piastri", "Max Verstappen"], "answer": 0 },
+        { "q": "Who won the 2026 Wimbledon men's singles title?", "options": ["Jannik Sinner", "Carlos Alcaraz", "Alexander Zverev", "Novak Djokovic"], "answer": 0 },
+        { "q": "Which England right-back starred at the 2026 World Cup before a £30m move from Tottenham to Inter Milan?", "options": ["Djed Spence", "Marc Guéhi", "Trent Alexander-Arnold", "Levi Colwill"], "answer": 0 },
+        { "q": "In April 2026, NASA's Artemis II crew became the first people in over 50 years to do what?", "options": ["Fly around the Moon", "Land on the Moon", "Walk on the Moon", "Orbit Mars"], "answer": 0 },
+        { "q": "Nicolás Maduro, captured by US forces in January 2026, was president of which country?", "options": ["Venezuela", "Colombia", "Cuba", "Bolivia"], "answer": 0 },
+        { "q": "In a bizarre 2026 heist, thieves stole a 12-tonne lorry-load (over 400,000 bars) of which chocolate?", "options": ["KitKat", "Mars", "Twix", "Dairy Milk"], "answer": 0 },
+        { "q": "Which AI-related word was named Oxford's 2026 Word of the Year?", "options": ["Slopaganda", "Brain rot", "Rizz", "Goblin mode"], "answer": 0 }
       ]
     },
     {
