@@ -20,24 +20,24 @@
           "answer": 1
         },
         {
-          "q": "What is the largest planet in our solar system?",
-          "options": ["Earth", "Jupiter", "Saturn", "Neptune"],
-          "answer": 1
-        },
-        {
-          "q": "What is the smallest planet in our solar system?",
-          "options": ["Mercury", "Mars", "Pluto", "Venus"],
+          "q": "Which is the hottest planet in our solar system?",
+          "options": ["Venus", "Mercury", "Mars", "Jupiter"],
           "answer": 0
         },
         {
-          "q": "Which gas do plants absorb from the atmosphere?",
-          "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"],
-          "answer": 1
+          "q": "What is the capital of Canada?",
+          "options": ["Ottawa", "Toronto", "Vancouver", "Montreal"],
+          "answer": 0
         },
         {
-          "q": "Which plant are you traditionally meant to kiss under at Christmas?",
-          "options": ["Holly", "Mistletoe", "Ivy", "Fir"],
-          "answer": 1
+          "q": "Which gas makes up about 78% of Earth's atmosphere?",
+          "options": ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"],
+          "answer": 0
+        },
+        {
+          "q": "In \"The Twelve Days of Christmas\", what is given on the fifth day?",
+          "options": ["Five gold rings", "Four calling birds", "Six geese a-laying", "Three French hens"],
+          "answer": 0
         },
         {
           "q": "What is the chemical symbol for gold?",
@@ -50,14 +50,14 @@
           "answer": 0
         },
         {
-          "q": "What is the hardest naturally occurring substance on Earth?",
-          "options": ["Gold", "Diamond", "Iron", "Quartz"],
-          "answer": 1
+          "q": "How many bones are in the adult human body?",
+          "options": ["206", "198", "212", "187"],
+          "answer": 0
         },
         {
-          "q": "Which ocean is the largest?",
-          "options": ["Atlantic", "Indian", "Pacific", "Arctic"],
-          "answer": 2
+          "q": "What is the smallest country in the world?",
+          "options": ["Vatican City", "Monaco", "San Marino", "Montserrat"],
+          "answer": 0
         },
         {
           "q": "What is the first name of the miserly Scrooge in \"A Christmas Carol\"?",
@@ -140,23 +140,23 @@
           "answer": 1
         },
         {
-          "q": "What is the main ingredient in guacamole?",
-          "options": ["Tomato", "Avocado", "Lime", "Pepper"],
-          "answer": 1
-        },
-        {
-          "q": "What meat is most traditionally served for Christmas dinner in the UK and US?",
-          "options": ["Turkey", "Beef", "Lamb", "Pork"],
+          "q": "Which spirit is made from the blue agave plant?",
+          "options": ["Tequila", "Rum", "Vodka", "Gin"],
           "answer": 0
         },
         {
-          "q": "Which country is the origin of sushi?",
-          "options": ["China", "Japan", "Thailand", "Korea"],
-          "answer": 1
+          "q": "What is traditionally hidden inside a Christmas pudding for luck?",
+          "options": ["A silver coin", "A ring", "A thimble", "A clove"],
+          "answer": 0
         },
         {
-          "q": "What flavour is a traditional candy cane?",
-          "options": ["Peppermint", "Cinnamon", "Lemon", "Aniseed"],
+          "q": "Which country does the dish paella originate from?",
+          "options": ["Spain", "Italy", "Mexico", "Portugal"],
+          "answer": 0
+        },
+        {
+          "q": "Which nut is marzipan traditionally made from?",
+          "options": ["Almonds", "Hazelnuts", "Walnuts", "Cashews"],
           "answer": 0
         },
         {
@@ -170,9 +170,9 @@
           "answer": 0
         },
         {
-          "q": "Feta cheese traditionally comes from which country?",
-          "options": ["Italy", "Greece", "France", "Spain"],
-          "answer": 1
+          "q": "Which country does Manchego cheese come from?",
+          "options": ["Spain", "Italy", "Portugal", "France"],
+          "answer": 0
         },
         {
           "q": "Which nut is traditionally roasted and sold on the streets at Christmas?",
@@ -185,9 +185,9 @@
           "answer": 0
         },
         {
-          "q": "Which fruit is traditionally used to make cider?",
-          "options": ["Grapes", "Apples", "Pears", "Berries"],
-          "answer": 1
+          "q": "Perry is an alcoholic drink made from which fruit?",
+          "options": ["Pears", "Apples", "Plums", "Grapes"],
+          "answer": 0
         },
         {
           "q": "Which country produces the most coffee in the world?",
