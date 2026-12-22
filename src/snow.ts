@@ -1,13 +1,18 @@
-// Decorative falling snow — a fixed layer of drifting flakes behind the UI.
-// Imported for its side effect (it starts itself once the DOM is ready).
+// Decorative falling layer behind the UI. Christmas = snowflakes, NYE = stars.
+// Auto-starts with the default on import; call setDecor(theme) to swap glyphs
+// when a quiz theme is applied (the host on pick, the phone from game state).
 
-function startSnow(count = 45): void {
-  if (document.querySelector(".snow")) return; // don't double-add
+const GLYPHS: Record<string, string[]> = {
+  christmas: ["❄", "❅", "❆", "•"],
+  nye: ["★", "✦", "✧", "✫", "·"],
+};
+
+function build(theme: string, count = 45): void {
+  document.querySelector(".snow")?.remove(); // replace any existing layer
+  const glyphs = GLYPHS[theme] || GLYPHS.christmas;
   const layer = document.createElement("div");
   layer.className = "snow";
   layer.setAttribute("aria-hidden", "true");
-
-  const glyphs = ["❄", "❅", "❆", "•"];
   for (let i = 0; i < count; i++) {
     const f = document.createElement("span");
     f.className = "flake";
@@ -22,4 +27,13 @@ function startSnow(count = 45): void {
   document.body.appendChild(layer);
 }
 
-startSnow();
+let current = "christmas";
+
+// Swap the decoration to match a theme. No-op if it's already showing.
+export function setDecor(theme: string): void {
+  if (theme === current && document.querySelector(".snow")) return;
+  current = theme;
+  build(theme);
+}
+
+build(current); // auto-start with the default

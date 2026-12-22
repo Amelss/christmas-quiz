@@ -20,6 +20,8 @@ body.theme-nye {
   --bg2: #070a1e;
   --red: #6d28d9;
 }
+/* NYE stars glow gold instead of white snow. */
+body.theme-nye .snow .flake { color: #ffd76a; }
 
 /* Host start screen: one big button per available quiz. */
 .quiz-picker { display: flex; flex-direction: column; gap: 14px; align-items: center; width: min(520px, 92vw); }

@@ -2,7 +2,7 @@
 // publishes each question, auto-checks answers, writes scores, and drives
 // every phase change. The person hosting just clicks Next and reads aloud.
 
-import "./snow";
+import { setDecor } from "./snow";
 import { db, ref, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
 import { SCORING, scoreAnswer, generatePin, rankPlayers, escapeHtml, shuffle, fmt } from "./common";
 import type { Quiz, FlatQuestion, Player, AnswerRecord, RankedPlayer } from "./types";
@@ -45,6 +45,7 @@ const QUIZZES: QuizDef[] = [
 function applyTheme(theme: string): void {
   document.body.classList.remove("theme-christmas", "theme-nye");
   document.body.classList.add("theme-" + theme);
+  setDecor(theme);
 }
 
 let pin = "";

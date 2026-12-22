@@ -1,7 +1,7 @@
 // play.ts — runs on each phone. Players read the state the host publishes and
 // react: join, answer once, then see their own ✅/❌ result after each question.
 
-import "./snow";
+import { setDecor } from "./snow";
 import { db, ref, set, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
 import { escapeHtml, rankPlayers, fmt } from "./common";
 import type { GameState, Player, AnswerRecord, ResultRecord } from "./types";
@@ -33,6 +33,7 @@ function setImage(id: string, image?: string | null): void {
 function applyTheme(theme: string): void {
   document.body.classList.remove("theme-christmas", "theme-nye");
   document.body.classList.add("theme-" + theme);
+  setDecor(theme);
 }
 function setBrand(text: string): void {
   const b = document.querySelector<HTMLElement>(".brand");
