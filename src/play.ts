@@ -194,6 +194,9 @@ async function renderStanding(head: string, isFinal: boolean): Promise<void> {
   });
   const me = players.find((p) => p.uid === uid) ?? { uid, name: "", score: 0, place: 0 };
   const suffix = ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[me.place ?? 0] || "th";
+  // Top-3 players get their medal on their own phone.
+  const medals: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" };
+  el("st-medal").textContent = medals[me.place ?? 0] || "";
   el("st-head").textContent = head;
   el("st-sub").textContent = isFinal
     ? `You finished ${me.place}${suffix} with ${me.score} points 🎉`

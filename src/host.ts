@@ -6,6 +6,7 @@ import "./snow";
 import { db, ref, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
 import { SCORING, scoreAnswer, generatePin, rankPlayers, escapeHtml, shuffle } from "./common";
 import type { Quiz, FlatQuestion, Player, AnswerRecord, RankedPlayer } from "./types";
+import qrcode from "qrcode-generator";
 
 const SHAPES = ["▲", "◆", "●", "■"] as const;
 
@@ -106,6 +107,12 @@ async function createGame(): Promise<void> {
   el("pin").textContent = pin;
   el("pinBig").textContent = pin;
   el("joinUrl").textContent = location.host; // the address guests type on their phones
+
+  // QR shortcut to the join page (URL only — players still type the PIN).
+  const qr = qrcode(0, "M");
+  qr.addData(`${location.origin}/play.html`);
+  qr.make();
+  el<HTMLImageElement>("qr").src = qr.createDataURL(8, 2);
   el("pinBadge").classList.remove("hidden");
   watchLobby();
   show("lobby");
