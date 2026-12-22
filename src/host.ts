@@ -105,6 +105,7 @@ async function createGame(): Promise<void> {
   onValue(ref(db, ".info/serverTimeOffset"), (s) => (serverOffset = (s.val() as number) || 0));
   el("pin").textContent = pin;
   el("pinBig").textContent = pin;
+  el("joinUrl").textContent = location.host; // the address guests type on their phones
   el("pinBadge").classList.remove("hidden");
   watchLobby();
   show("lobby");
