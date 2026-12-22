@@ -11,12 +11,14 @@
   <main>
     <section class="screen">
       <h1>🎄 The Big Christmas Quiz</h1>
-      <p>Which screen is this?</p>
+      <p id="landing-sub">Tap below to join the game on your phone.</p>
       <div class="q-foot">
-        <a class="btn big" style="text-decoration:none;display:inline-block" href="/host.html">📺 Host this on the TV</a>
         <a class="btn big" style="text-decoration:none;display:inline-block" href="/play.html">📱 Join on my phone</a>
+        <!-- Only shown to the host (via the ?host link) — see src/landing.ts -->
+        <a id="hostLink" class="btn big" style="text-decoration:none;display:none" href="/host.html">📺 Host on the TV</a>
       </div>
     </section>
   </main>
+  <script type="module" src="/src/landing.ts"></script>
 </body>
 </html>
