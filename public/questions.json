@@ -195,6 +195,21 @@
           "answer": 0
         }
       ]
+    },
+    {
+      "name": "Round 4 — Guess the Logo 🏷️",
+      "questions": [
+        { "q": "Which brand's logo is this?", "image": "logos/adidas-hidden.png", "revealImage": "logos/adidas-full.png", "options": ["Adidas", "Nike", "Puma", "Reebok"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/superdrug-hidden.png", "revealImage": "logos/superdrug-full.png", "options": ["Superdrug", "Boots", "Lloyds Pharmacy", "Holland & Barrett"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/amex-hidden.png", "revealImage": "logos/amex-full.png", "options": ["American Express", "Visa", "Mastercard", "Barclaycard"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/pandora-hidden.jpg", "revealImage": "logos/pandora-full.jpg", "options": ["Pandora", "Swarovski", "Tiffany & Co.", "Claire's"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/costa-hidden.png", "revealImage": "logos/costa-full.jpg", "options": ["Costa Coffee", "Starbucks", "Caffè Nero", "Greggs"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/marks-spencer-hidden.png", "revealImage": "logos/marks-spencer-full.png", "options": ["Marks & Spencer", "John Lewis", "Debenhams", "Next"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/sephora-hidden.jpg", "revealImage": "logos/sephora-full.jpg", "options": ["Sephora", "MAC", "Lush", "The Body Shop"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/douwe-egberts-hidden.png", "revealImage": "logos/douwe-egberts-full.png", "options": ["Douwe Egberts", "Nescafé", "Kenco", "Lavazza"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/post-office-hidden.png", "revealImage": "logos/post-office-full.png", "options": ["Post Office", "Royal Mail", "DHL", "DPD"], "answer": 0 },
+        { "q": "Which brand's logo is this?", "image": "logos/playstation-hidden.png", "revealImage": "logos/playstation-full.png", "options": ["PlayStation", "Xbox", "Nintendo", "Sega"], "answer": 0 }
+      ]
     }
   ]
 }
