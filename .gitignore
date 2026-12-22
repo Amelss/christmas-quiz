@@ -5,3 +5,6 @@ dist
 
 # Local Claude Code settings (may contain machine-specific config/tokens)
 .claude/settings.local.json
+
+# Local environment files (not used — config lives in src/firebase-config.ts)
+.env
