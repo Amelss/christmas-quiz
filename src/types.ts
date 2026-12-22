@@ -48,6 +48,8 @@ export interface GameState {
   revealImage?: string | null;
   questionMs?: number;
   correctIndex?: number | null;
+  title?: string;
+  theme?: string;
 }
 
 export interface Player {

@@ -28,6 +28,17 @@ function setImage(id: string, image?: string | null): void {
   }
 }
 
+// The host publishes the quiz's title + theme in game state, so the phone
+// matches whichever quiz it joined (e.g. NYE, not Christmas).
+function applyTheme(theme: string): void {
+  document.body.classList.remove("theme-christmas", "theme-nye");
+  document.body.classList.add("theme-" + theme);
+}
+function setBrand(text: string): void {
+  const b = document.querySelector<HTMLElement>(".brand");
+  if (b) b.textContent = text;
+}
+
 let uid = "";
 let pin = "";
 let myName = "";
@@ -113,6 +124,8 @@ function watchGame(): void {
 function render(state: GameState): void {
   const phase = state.phase || "lobby";
   curPhase = phase;
+  if (state.title) setBrand(state.title);
+  if (state.theme) applyTheme(state.theme);
   if (phase === "question") {
     if (state.qIndex !== curQIndex) {
       curQIndex = state.qIndex;

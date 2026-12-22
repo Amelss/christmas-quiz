@@ -12,6 +12,19 @@
   --o3: #2e7d32; /* green square  */
 }
 
+/* NYE theme recolours the palette to midnight navy + gold, with violet action
+   buttons. Christmas is the default in :root above. Applied via body.theme-nye,
+   which the host sets on its screen and the phone mirrors from game state. */
+body.theme-nye {
+  --bg: #141a3c;
+  --bg2: #070a1e;
+  --red: #6d28d9;
+}
+
+/* Host start screen: one big button per available quiz. */
+.quiz-picker { display: flex; flex-direction: column; gap: 14px; align-items: center; width: min(520px, 92vw); }
+.quiz-picker .btn { width: 100%; }
+
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .hidden { display: none !important; }

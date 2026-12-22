@@ -1,0 +1,40 @@
+{
+  "title": "🎆 The Big New Year's Eve Quiz 2026",
+  "rounds": [
+    {
+      "name": "Round 1 — General Knowledge 2026 🌍",
+      "questions": [
+        { "q": "PLACEHOLDER — 2026 general knowledge question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
+        { "q": "PLACEHOLDER — 2026 general knowledge question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+      ]
+    },
+    {
+      "name": "Round 2 — Music 2026 🎵",
+      "questions": [
+        { "q": "PLACEHOLDER — 2026 music question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
+        { "q": "PLACEHOLDER — 2026 music question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+      ]
+    },
+    {
+      "name": "Round 3 — Word Association 🔤",
+      "questions": [
+        { "q": "PLACEHOLDER — word association question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
+        { "q": "PLACEHOLDER — word association question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+      ]
+    },
+    {
+      "name": "Round 4 — Pop Culture 2026 🎬",
+      "questions": [
+        { "q": "PLACEHOLDER — 2026 pop culture question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
+        { "q": "PLACEHOLDER — 2026 pop culture question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+      ]
+    },
+    {
+      "name": "Round 5 — Things Only Girls Would Know 💅",
+      "questions": [
+        { "q": "PLACEHOLDER — curated by the host", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
+        { "q": "PLACEHOLDER — curated by the host", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+      ]
+    }
+  ]
+}

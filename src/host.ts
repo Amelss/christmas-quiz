@@ -28,6 +28,25 @@ function setImage(id: string, image?: string | null): void {
   }
 }
 
+// Available quizzes. Each is a separate question file + visual theme, so two
+// quizzes never share a question bank (and a live game embeds its own question
+// into game state anyway). Add a quiz = add a file here + a {theme} in the CSS.
+interface QuizDef {
+  id: string;
+  label: string;
+  file: string;
+  theme: string;
+}
+const QUIZZES: QuizDef[] = [
+  { id: "christmas", label: "🎄 The Big Christmas Quiz", file: "questions.json", theme: "christmas" },
+  { id: "nye", label: "🎆 New Year's Eve Quiz 2026", file: "nye-questions.json", theme: "nye" },
+];
+
+function applyTheme(theme: string): void {
+  document.body.classList.remove("theme-christmas", "theme-nye");
+  document.body.classList.add("theme-" + theme);
+}
+
 let pin = "";
 let uid = "";
 let flat: FlatQuestion[] = [];
@@ -38,6 +57,7 @@ let currentIndex = 0;
 let revealedFor = -1; // guard: reveal each question only once
 let answersUnsub: (() => void) | null = null;
 let countdownTimer: number | null = null;
+let currentTheme = "christmas"; // visual theme of the quiz being hosted
 
 const serverNow = () => Date.now() + serverOffset;
 
@@ -55,11 +75,17 @@ function clearCountdown(): void {
 void init();
 
 async function init(): Promise<void> {
-  await loadQuestions("questions.json");
-  const btn = el<HTMLButtonElement>("createBtn");
-  btn.disabled = false;
-  btn.textContent = "Create game";
-  btn.addEventListener("click", () => void createGame());
+  // One button per quiz; picking one loads that quiz's file and creates a game.
+  const picker = el("quizPicker");
+  picker.innerHTML = QUIZZES.map(
+    (qz) => `<button class="btn big" data-quiz="${qz.id}">${escapeHtml(qz.label)}</button>`
+  ).join("");
+  picker.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+    b.addEventListener("click", () => {
+      const qz = QUIZZES.find((x) => x.id === b.dataset.quiz);
+      if (qz) void createGame(qz);
+    })
+  );
   el("startBtn").addEventListener("click", () => startQuestion(0));
   el("skipBtn").addEventListener("click", () => revealQuestion(currentIndex));
   el("r-next").addEventListener("click", advanceFromReveal);
@@ -75,7 +101,7 @@ async function loadQuestions(file: string): Promise<void> {
   const data = (await res.json()) as Quiz;
   title = data.title || "Quiz";
   const brand = document.querySelector<HTMLElement>(".brand");
-  if (brand) brand.textContent = "🎄 " + title;
+  if (brand) brand.textContent = title;
 
   flat = [];
   data.rounds.forEach((r, ri) => {
@@ -103,8 +129,13 @@ const isLastInRound = (i: number): boolean =>
   i >= flat.length - 1 || flat[i].round !== flat[i + 1].round;
 const isLastQuestion = (i: number): boolean => i >= flat.length - 1;
 
-async function createGame(): Promise<void> {
-  el<HTMLButtonElement>("createBtn").disabled = true;
+async function createGame(quiz: QuizDef): Promise<void> {
+  el("quizPicker")
+    .querySelectorAll<HTMLButtonElement>("button")
+    .forEach((b) => (b.disabled = true));
+  await loadQuestions(quiz.file);
+  currentTheme = quiz.theme;
+  applyTheme(quiz.theme);
   uid = (await ensureSignedIn()).uid;
   do {
     pin = generatePin();
@@ -114,7 +145,7 @@ async function createGame(): Promise<void> {
   await update(ref(db, "games/" + pin), {
     hostUid: uid,
     meta: { title, totalRounds: flat[0]?.totalRounds || 1, createdAt: serverTimestamp() },
-    state: { phase: "lobby", round: 0, qIndex: 0 },
+    state: { phase: "lobby", round: 0, qIndex: 0, title, theme: currentTheme },
   });
 
   onValue(ref(db, ".info/serverTimeOffset"), (s) => (serverOffset = (s.val() as number) || 0));
