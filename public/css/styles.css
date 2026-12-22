@@ -57,6 +57,12 @@ body.host .btn.big { background: var(--red); color: #fff; }
 
 .q-meta { display: flex; gap: 20px; opacity: .85; font-weight: 700; }
 .q-text { max-width: 1000px; }
+.q-image {
+  max-width: min(560px, 82vw); max-height: 44vh; object-fit: contain;
+  background: #fff; border-radius: 16px; padding: 18px; margin: 2px auto;
+  box-shadow: 0 8px 26px rgba(0,0,0,.28);
+}
+body.play .q-image { max-height: 34vh; padding: 12px; }
 .timer {
   width: 92px; height: 92px; border-radius: 50%;
   background: #fff; color: var(--ink);

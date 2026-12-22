@@ -17,6 +17,16 @@ function show(name: string): void {
   document.querySelectorAll<HTMLElement>(".screen").forEach((s) => s.classList.add("hidden"));
   el(`screen-${name}`).classList.remove("hidden");
 }
+function setImage(id: string, image?: string | null): void {
+  const img = el<HTMLImageElement>(id);
+  if (image) {
+    img.src = import.meta.env.BASE_URL + image;
+    img.classList.remove("hidden");
+  } else {
+    img.removeAttribute("src");
+    img.classList.add("hidden");
+  }
+}
 
 let uid = "";
 let pin = "";
@@ -142,6 +152,7 @@ function renderQuestion(state: GameState): void {
     state.totalInRound ?? ""
   }`;
   el("a-question").textContent = state.question || "";
+  setImage("a-image", state.image);
   const opts = state.options || [];
   el("a-options").innerHTML = opts
     .map(

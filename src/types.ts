@@ -5,6 +5,7 @@ export interface Question {
   q: string;
   options: string[];
   answer: number; // 0-based index into options
+  image?: string; // optional asset path under public/, e.g. "logos/nike.png"
 }
 export interface Round {
   name: string;
@@ -22,6 +23,7 @@ export interface FlatQuestion {
   q: string;
   options: string[];
   answer: number;
+  image?: string;
   qInRound: number;
   totalInRound: number;
   totalRounds: number;
@@ -40,6 +42,7 @@ export interface GameState {
   totalInRound?: number;
   question?: string;
   options?: string[];
+  image?: string | null;
   questionMs?: number;
   correctIndex?: number | null;
 }

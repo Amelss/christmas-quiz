@@ -16,6 +16,18 @@ function el<T extends HTMLElement = HTMLElement>(id: string): T {
   return e as T;
 }
 
+// Show an optional question image (e.g. a logo to guess), or hide the element.
+function setImage(id: string, image?: string | null): void {
+  const img = el<HTMLImageElement>(id);
+  if (image) {
+    img.src = import.meta.env.BASE_URL + image;
+    img.classList.remove("hidden");
+  } else {
+    img.removeAttribute("src");
+    img.classList.add("hidden");
+  }
+}
+
 let pin = "";
 let uid = "";
 let flat: FlatQuestion[] = [];
@@ -80,6 +92,7 @@ async function loadQuestions(file: string): Promise<void> {
         q: q.q,
         options,
         answer,
+        image: q.image,
         qInRound: qi,
         totalInRound: r.questions.length,
         totalRounds: data.rounds.length,
@@ -160,6 +173,7 @@ async function startQuestion(i: number): Promise<void> {
     totalInRound: q.totalInRound,
     question: q.q,
     options: q.options,
+    image: q.image ?? null,
     questionMs: SCORING.questionMs,
     startedAt: serverTimestamp(),
     correctIndex: null,
@@ -170,6 +184,7 @@ async function startQuestion(i: number): Promise<void> {
   el("q-round").textContent = q.roundName;
   el("q-progress").textContent = `Q${q.qInRound + 1} / ${q.totalInRound}`;
   el("q-text").textContent = q.q;
+  setImage("q-image", q.image);
   el("q-options").innerHTML = q.options
     .map(
       (o, idx) =>
@@ -235,6 +250,7 @@ async function revealQuestion(i: number): Promise<void> {
 
   el("r-round").textContent = q.roundName;
   el("r-text").textContent = q.q;
+  setImage("r-image", q.image);
   const totalAns = Object.keys(answers).length || 1;
   el("r-options").innerHTML = q.options
     .map((o, idx) => {
