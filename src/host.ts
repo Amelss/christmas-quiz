@@ -244,7 +244,7 @@ async function showLeaderboard(): Promise<void> {
     (await get(ref(db, `games/${pin}/players`))).val() as Record<string, Player> | null
   );
   const last = isLastQuestion(currentIndex);
-  el("lb-title").textContent = last ? "Final standings" : `${flat[currentIndex].roundName} — scores`;
+  el("lb-title").textContent = last ? "Final standings" : flat[currentIndex].roundName;
   el("lb-list").innerHTML = players
     .map(
       (p, i) =>

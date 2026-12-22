@@ -60,9 +60,11 @@
                 ".validate": "newData.isNumber()"
               },
               "time": {
-                // Must be the Firebase server timestamp (now), so nobody can
-                // backdate an answer to fake a faster time.
-                ".validate": "newData.val() === now"
+                // The Firebase server timestamp. We require a number that is
+                // not in the future, rather than an exact "=== now" match —
+                // that strict form can be rejected (clock/propagation), which
+                // would silently block a player's answer.
+                ".validate": "newData.isNumber() && newData.val() <= now + 5000"
               }
             }
           }

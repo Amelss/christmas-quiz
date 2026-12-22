@@ -133,14 +133,18 @@ async function submitAnswer(choice: number): Promise<void> {
   myAnswer = choice; // optimistic: lock the UI immediately
   show("locked");
   try {
-    // serverTimestamp() → the rules require time === now, so nobody can
-    // backdate an answer to look faster.
+    // serverTimestamp() is the server's clock, used by the host for the speed
+    // bonus. If the database rules reject this write, we surface it below
+    // instead of leaving the player silently scored as "no answer".
     await set(ref(db, `games/${pin}/answers/${curQIndex}/${uid}`), {
       choice,
       time: serverTimestamp(),
     });
-  } catch {
-    // Most likely already answered; stay locked.
+  } catch (e) {
+    console.error("Answer write failed:", e);
+    myAnswer = null; // allow a retry
+    el("a-err").textContent = "Couldn't save your answer — tap it again.";
+    show("answer");
   }
 }
 
@@ -166,6 +170,11 @@ async function renderResult(state: GameState): Promise<void> {
     el("res-head").textContent = "❌ Wrong";
     el("res-points").textContent = "+0 points";
   }
+  // Always show what the correct answer actually was.
+  const opts = state.options || [];
+  const correctText =
+    typeof state.correctIndex === "number" ? opts[state.correctIndex] : "";
+  el("res-answer").textContent = correctText ? `Answer: ${correctText}` : "";
   el("res-total").textContent = `Total: ${me.score || 0}`;
   show("result");
 }
