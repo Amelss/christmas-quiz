@@ -43,11 +43,14 @@ function clearCountdown(): void {
 void init();
 
 async function init(): Promise<void> {
-  await loadQuestions();
+  await loadQuestions("questions.json");
   const btn = el<HTMLButtonElement>("createBtn");
   btn.disabled = false;
   btn.textContent = "Create game";
-  btn.addEventListener("click", createGame);
+  btn.addEventListener("click", () => void createGame(false));
+  const testBtn = el<HTMLButtonElement>("testBtn");
+  testBtn.disabled = false;
+  testBtn.addEventListener("click", () => void createGame(true));
   el("startBtn").addEventListener("click", () => startQuestion(0));
   el("skipBtn").addEventListener("click", () => revealQuestion(currentIndex));
   el("r-next").addEventListener("click", advanceFromReveal);
@@ -58,8 +61,8 @@ async function init(): Promise<void> {
 // Randomization (once per game, here on the host): questions shuffled within
 // each round, and each question's options shuffled too. Round order is kept
 // as authored — wrap data.rounds in shuffle() to randomize the rounds too.
-async function loadQuestions(): Promise<void> {
-  const res = await fetch(`${import.meta.env.BASE_URL}questions.json`);
+async function loadQuestions(file: string): Promise<void> {
+  const res = await fetch(`${import.meta.env.BASE_URL}${file}`);
   const data = (await res.json()) as Quiz;
   title = data.title || "Quiz";
   const brand = document.querySelector<HTMLElement>(".brand");
@@ -89,8 +92,12 @@ const isLastInRound = (i: number): boolean =>
   i >= flat.length - 1 || flat[i].round !== flat[i + 1].round;
 const isLastQuestion = (i: number): boolean => i >= flat.length - 1;
 
-async function createGame(): Promise<void> {
+async function createGame(testMode: boolean): Promise<void> {
   el<HTMLButtonElement>("createBtn").disabled = true;
+  el<HTMLButtonElement>("testBtn").disabled = true;
+  // Test mode swaps in a tiny 5-question set that isn't in the real quiz,
+  // so you can rehearse the whole flow end-to-end without spoiling anything.
+  if (testMode) await loadQuestions("test-questions.json");
   uid = (await ensureSignedIn()).uid;
   do {
     pin = generatePin();
