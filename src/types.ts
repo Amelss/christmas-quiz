@@ -5,7 +5,8 @@ export interface Question {
   q: string;
   options: string[];
   answer: number; // 0-based index into options
-  image?: string; // optional asset path under public/, e.g. "logos/nike.png"
+  image?: string; // optional asset shown during the question, e.g. "logos/nike-hidden.png"
+  revealImage?: string; // optional asset shown at the reveal, e.g. "logos/nike-full.png"
 }
 export interface Round {
   name: string;
@@ -24,6 +25,7 @@ export interface FlatQuestion {
   options: string[];
   answer: number;
   image?: string;
+  revealImage?: string;
   qInRound: number;
   totalInRound: number;
   totalRounds: number;
@@ -43,6 +45,7 @@ export interface GameState {
   question?: string;
   options?: string[];
   image?: string | null;
+  revealImage?: string | null;
   questionMs?: number;
   correctIndex?: number | null;
 }

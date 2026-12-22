@@ -215,6 +215,7 @@ async function renderResult(state: GameState): Promise<void> {
   const correctText =
     typeof state.correctIndex === "number" ? opts[state.correctIndex] : "";
   el("res-answer").textContent = correctText ? `Answer: ${correctText}` : "";
+  setImage("res-image", state.revealImage);
   el("res-total").textContent = `Total: ${me.score || 0}`;
   show("result");
 }

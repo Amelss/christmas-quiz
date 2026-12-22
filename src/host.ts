@@ -93,6 +93,7 @@ async function loadQuestions(file: string): Promise<void> {
         options,
         answer,
         image: q.image,
+        revealImage: q.revealImage,
         qInRound: qi,
         totalInRound: r.questions.length,
         totalRounds: data.rounds.length,
@@ -174,6 +175,7 @@ async function startQuestion(i: number): Promise<void> {
     question: q.q,
     options: q.options,
     image: q.image ?? null,
+    revealImage: null,
     questionMs: SCORING.questionMs,
     startedAt: serverTimestamp(),
     correctIndex: null,
@@ -246,11 +248,12 @@ async function revealQuestion(i: number): Promise<void> {
   }
   updates["state/phase"] = "reveal";
   updates["state/correctIndex"] = q.answer;
+  updates["state/revealImage"] = q.revealImage ?? q.image ?? null;
   await update(ref(db, "games/" + pin), updates);
 
   el("r-round").textContent = q.roundName;
   el("r-text").textContent = q.q;
-  setImage("r-image", q.image);
+  setImage("r-image", q.revealImage ?? q.image);
   const totalAns = Object.keys(answers).length || 1;
   el("r-options").innerHTML = q.options
     .map((o, idx) => {
