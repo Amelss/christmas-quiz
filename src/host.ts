@@ -59,10 +59,7 @@ async function init(): Promise<void> {
   const btn = el<HTMLButtonElement>("createBtn");
   btn.disabled = false;
   btn.textContent = "Create game";
-  btn.addEventListener("click", () => void createGame(false));
-  const testBtn = el<HTMLButtonElement>("testBtn");
-  testBtn.disabled = false;
-  testBtn.addEventListener("click", () => void createGame(true));
+  btn.addEventListener("click", () => void createGame());
   el("startBtn").addEventListener("click", () => startQuestion(0));
   el("skipBtn").addEventListener("click", () => revealQuestion(currentIndex));
   el("r-next").addEventListener("click", advanceFromReveal);
@@ -106,12 +103,8 @@ const isLastInRound = (i: number): boolean =>
   i >= flat.length - 1 || flat[i].round !== flat[i + 1].round;
 const isLastQuestion = (i: number): boolean => i >= flat.length - 1;
 
-async function createGame(testMode: boolean): Promise<void> {
+async function createGame(): Promise<void> {
   el<HTMLButtonElement>("createBtn").disabled = true;
-  el<HTMLButtonElement>("testBtn").disabled = true;
-  // Test mode swaps in a tiny 5-question set that isn't in the real quiz,
-  // so you can rehearse the whole flow end-to-end without spoiling anything.
-  if (testMode) await loadQuestions("test-questions.json");
   uid = (await ensureSignedIn()).uid;
   do {
     pin = generatePin();
