@@ -1,0 +1,300 @@
+// host.ts — runs on the TV. The host is the single source of truth: it
+// publishes each question, auto-checks answers, writes scores, and drives
+// every phase change. The person hosting just clicks Next and reads aloud.
+
+import { db, ref, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
+import { SCORING, scoreAnswer, generatePin, rankPlayers, escapeHtml, shuffle } from "./common";
+import type { Quiz, FlatQuestion, Player, AnswerRecord, RankedPlayer } from "./types";
+
+const SHAPES = ["▲", "◆", "●", "■"] as const;
+
+function el<T extends HTMLElement = HTMLElement>(id: string): T {
+  const e = document.getElementById(id);
+  if (!e) throw new Error(`Missing #${id}`);
+  return e as T;
+}
+
+let pin = "";
+let uid = "";
+let flat: FlatQuestion[] = [];
+let title = "Quiz";
+let serverOffset = 0; // Date.now() + this ≈ server time
+let lastPlayers: RankedPlayer[] = [];
+let currentIndex = 0;
+let revealedFor = -1; // guard: reveal each question only once
+let answersUnsub: (() => void) | null = null;
+let countdownTimer: number | null = null;
+
+const serverNow = () => Date.now() + serverOffset;
+
+function show(name: string): void {
+  document.querySelectorAll<HTMLElement>(".screen").forEach((s) => s.classList.add("hidden"));
+  el(`screen-${name}`).classList.remove("hidden");
+}
+function clearCountdown(): void {
+  if (countdownTimer !== null) {
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+  }
+}
+
+void init();
+
+async function init(): Promise<void> {
+  await loadQuestions();
+  const btn = el<HTMLButtonElement>("createBtn");
+  btn.disabled = false;
+  btn.textContent = "Create game";
+  btn.addEventListener("click", createGame);
+  el("startBtn").addEventListener("click", () => startQuestion(0));
+  el("skipBtn").addEventListener("click", () => revealQuestion(currentIndex));
+  el("r-next").addEventListener("click", advanceFromReveal);
+  el("lb-next").addEventListener("click", advanceFromLeaderboard);
+}
+
+// Load questions.json and flatten rounds → one list with a global index.
+// Randomization (once per game, here on the host): questions shuffled within
+// each round, and each question's options shuffled too. Round order is kept
+// as authored — wrap data.rounds in shuffle() to randomize the rounds too.
+async function loadQuestions(): Promise<void> {
+  const res = await fetch(`${import.meta.env.BASE_URL}questions.json`);
+  const data = (await res.json()) as Quiz;
+  title = data.title || "Quiz";
+  const brand = document.querySelector<HTMLElement>(".brand");
+  if (brand) brand.textContent = "🎉 " + title;
+
+  flat = [];
+  data.rounds.forEach((r, ri) => {
+    shuffle(r.questions).forEach((q, qi) => {
+      const order = shuffle(q.options.map((_, i) => i));
+      const options = order.map((i) => q.options[i]);
+      const answer = order.indexOf(q.answer);
+      flat.push({
+        round: ri,
+        roundName: r.name,
+        q: q.q,
+        options,
+        answer,
+        qInRound: qi,
+        totalInRound: r.questions.length,
+        totalRounds: data.rounds.length,
+      });
+    });
+  });
+}
+
+const isLastInRound = (i: number): boolean =>
+  i >= flat.length - 1 || flat[i].round !== flat[i + 1].round;
+const isLastQuestion = (i: number): boolean => i >= flat.length - 1;
+
+async function createGame(): Promise<void> {
+  el<HTMLButtonElement>("createBtn").disabled = true;
+  uid = (await ensureSignedIn()).uid;
+  do {
+    pin = generatePin();
+  } while ((await get(ref(db, "games/" + pin))).exists());
+
+  // Atomic create: stamp host, metadata and initial state in one write.
+  await update(ref(db, "games/" + pin), {
+    hostUid: uid,
+    meta: { title, totalRounds: flat[0]?.totalRounds || 1, createdAt: serverTimestamp() },
+    state: { phase: "lobby", round: 0, qIndex: 0 },
+  });
+
+  onValue(ref(db, ".info/serverTimeOffset"), (s) => (serverOffset = (s.val() as number) || 0));
+  el("pin").textContent = pin;
+  el("pinBig").textContent = pin;
+  el("pinBadge").classList.remove("hidden");
+  watchLobby();
+  show("lobby");
+}
+
+function watchLobby(): void {
+  onValue(ref(db, `games/${pin}/players`), (snap) => {
+    lastPlayers = rankPlayers(snap.val() as Record<string, Player> | null);
+    el("players").innerHTML = lastPlayers
+      .map((p) => `<span class="chip">${escapeHtml(p.name)}</span>`)
+      .join("");
+    const n = lastPlayers.length;
+    const btn = el<HTMLButtonElement>("startBtn");
+    btn.disabled = n === 0;
+    btn.textContent = n ? `Start game (${n})` : "Waiting for players…";
+  });
+}
+
+async function startQuestion(i: number): Promise<void> {
+  revealedFor = -1;
+  currentIndex = i;
+  clearCountdown();
+  if (answersUnsub) {
+    answersUnsub();
+    answersUnsub = null;
+  }
+
+  const q = flat[i];
+  // Publish the question for phones. correctIndex is withheld until reveal.
+  await update(ref(db, `games/${pin}/state`), {
+    phase: "question",
+    qIndex: i,
+    round: q.round,
+    roundName: q.roundName,
+    qInRound: q.qInRound,
+    totalInRound: q.totalInRound,
+    question: q.q,
+    options: q.options,
+    questionMs: SCORING.questionMs,
+    startedAt: serverTimestamp(),
+    correctIndex: null,
+  });
+  const startedAt =
+    ((await get(ref(db, `games/${pin}/state/startedAt`))).val() as number) || serverNow();
+
+  el("q-round").textContent = q.roundName;
+  el("q-progress").textContent = `Q${q.qInRound + 1} / ${q.totalInRound}`;
+  el("q-text").textContent = q.q;
+  el("q-options").innerHTML = q.options
+    .map(
+      (o, idx) =>
+        `<div class="opt opt-${idx}"><span class="shape">${SHAPES[idx]}</span>${escapeHtml(o)}</div>`
+    )
+    .join("");
+  show("question");
+
+  // Reveal early once everyone has answered.
+  answersUnsub = onValue(ref(db, `games/${pin}/answers/${i}`), (snap) => {
+    const val = snap.val() as Record<string, AnswerRecord> | null;
+    const n = val ? Object.keys(val).length : 0;
+    const total = lastPlayers.length;
+    el("q-answered").textContent = `${n} / ${total} answered`;
+    if (total > 0 && n >= total) void revealQuestion(i);
+  });
+
+  // Countdown; reveal when it hits zero.
+  const endAt = startedAt + SCORING.questionMs;
+  countdownTimer = window.setInterval(() => {
+    const remain = Math.max(0, endAt - serverNow());
+    el("q-timer").textContent = String(Math.ceil(remain / 1000));
+    if (remain <= 0) void revealQuestion(i);
+  }, 100);
+}
+
+// Auto-check: score every player's answer, publish results + new scores.
+async function revealQuestion(i: number): Promise<void> {
+  if (revealedFor === i) return;
+  revealedFor = i;
+  clearCountdown();
+  if (answersUnsub) {
+    answersUnsub();
+    answersUnsub = null;
+  }
+
+  const q = flat[i];
+  const [ansSnap, plSnap, startedAt] = await Promise.all([
+    get(ref(db, `games/${pin}/answers/${i}`)),
+    get(ref(db, `games/${pin}/players`)),
+    get(ref(db, `games/${pin}/state/startedAt`)).then((s) => (s.val() as number) || 0),
+  ]);
+  const answers = (ansSnap.val() as Record<string, AnswerRecord> | null) || {};
+  const players = (plSnap.val() as Record<string, Player> | null) || {};
+  const dist = [0, 0, 0, 0];
+  const updates: Record<string, unknown> = {};
+
+  for (const [puid, p] of Object.entries(players)) {
+    const a = answers[puid];
+    let correct = false;
+    let gained = 0;
+    if (a) {
+      correct = a.choice === q.answer;
+      gained = scoreAnswer(correct, (a.time || 0) - startedAt);
+      if (a.choice >= 0 && a.choice < 4) dist[a.choice]++;
+    }
+    updates[`players/${puid}/score`] = (p.score || 0) + gained;
+    updates[`results/${i}/${puid}`] = { correct, gained };
+  }
+  updates["state/phase"] = "reveal";
+  updates["state/correctIndex"] = q.answer;
+  await update(ref(db, "games/" + pin), updates);
+
+  el("r-round").textContent = q.roundName;
+  el("r-text").textContent = q.q;
+  const totalAns = Object.keys(answers).length || 1;
+  el("r-options").innerHTML = q.options
+    .map((o, idx) => {
+      const pct = Math.round((dist[idx] / totalAns) * 100);
+      const cls = idx === q.answer ? " correct" : " dim";
+      return `<div class="opt opt-${idx}${cls}"><span class="shape">${SHAPES[idx]}</span>${escapeHtml(
+        o
+      )}<span class="count">${dist[idx]} · ${pct}%</span></div>`;
+    })
+    .join("");
+  el("r-next").textContent = isLastInRound(i) ? "Round leaderboard →" : "Next question →";
+  show("reveal");
+}
+
+function advanceFromReveal(): void {
+  if (isLastInRound(currentIndex)) void showLeaderboard();
+  else void startQuestion(currentIndex + 1);
+}
+
+async function showLeaderboard(): Promise<void> {
+  await update(ref(db, `games/${pin}/state`), { phase: "leaderboard" });
+  const players = rankPlayers(
+    (await get(ref(db, `games/${pin}/players`))).val() as Record<string, Player> | null
+  );
+  const last = isLastQuestion(currentIndex);
+  el("lb-title").textContent = last ? "Final standings" : `${flat[currentIndex].roundName} — scores`;
+  el("lb-list").innerHTML = players
+    .map(
+      (p, i) =>
+        `<li><span class="rank">${i + 1}</span><span class="who">${escapeHtml(
+          p.name
+        )}</span><span class="pts">${p.score}</span></li>`
+    )
+    .join("");
+  el("lb-next").textContent = last ? "Show podium 🏆" : "Next round →";
+  show("leaderboard");
+}
+
+function advanceFromLeaderboard(): void {
+  if (isLastQuestion(currentIndex)) void showPodium();
+  else void startQuestion(currentIndex + 1);
+}
+
+async function showPodium(): Promise<void> {
+  await update(ref(db, `games/${pin}/state`), { phase: "podium" });
+  const players = rankPlayers(
+    (await get(ref(db, `games/${pin}/players`))).val() as Record<string, Player> | null
+  );
+
+  // Competition ranking so ties share a place (1, 2, 2, 4…).
+  let place = 0;
+  let lastScore: number | null = null;
+  players.forEach((p, idx) => {
+    if (p.score !== lastScore) {
+      place = idx + 1;
+      lastScore = p.score;
+    }
+    p.place = place;
+  });
+  const medals: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" };
+  const top = players.filter((p) => (p.place ?? 99) <= 3);
+  const rest = players.filter((p) => (p.place ?? 99) > 3);
+
+  el("podium").innerHTML = top
+    .map(
+      (p) =>
+        `<div class="podium-card place-${p.place}"><div class="medal">${
+          medals[p.place ?? 0] || ""
+        }</div><div class="who">${escapeHtml(p.name)}</div><div class="pts">${p.score} pts</div></div>`
+    )
+    .join("");
+  el("podium-rest").innerHTML = rest
+    .map(
+      (p) =>
+        `<li><span class="rank">${p.place}</span><span class="who">${escapeHtml(
+          p.name
+        )}</span><span class="pts">${p.score}</span></li>`
+    )
+    .join("");
+  show("podium");
+}

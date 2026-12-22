@@ -1,0 +1,73 @@
+{
+  "rules": {
+    "games": {
+      "$pin": {
+        // Anyone with the PIN can READ the game (the host TV and all phones
+        // need to see state, players and the current question). Fine for a
+        // home game. Writes are locked down below.
+        ".read": true,
+
+        // The host stamps the game with their own uid, once. After that it
+        // can never be changed — this is how we tell "is this caller the host?"
+        "hostUid": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.val() === auth.uid"
+        },
+
+        // Game metadata (title, round names, counts). Host only.
+        "meta": {
+          ".write": "auth != null && newData.parent().child('hostUid').val() === auth.uid"
+        },
+
+        // The live game state (phase/round/qIndex/startedAt). Host only —
+        // the host is the single source of truth that drives the game.
+        "state": {
+          ".write": "auth != null && newData.parent().child('hostUid').val() === auth.uid"
+        },
+
+        // Players. A player may create/update THEIR OWN entry (their name).
+        // The host may also write here — but only to set scores (see below).
+        "players": {
+          "$uid": {
+            ".write": "auth != null && ($uid === auth.uid || newData.parent().parent().child('hostUid').val() === auth.uid)",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+            },
+            "score": {
+              // Only the host may write a score. A player can set their name
+              // but cannot touch their own (or anyone's) score.
+              ".validate": "newData.isNumber() && newData.parent().parent().parent().child('hostUid').val() === auth.uid"
+            }
+          }
+        },
+
+        // Per-question results, written by the HOST after auto-checking:
+        //   results/{qIndex}/{uid} = { correct: bool, gained: number }
+        // Each phone reads only its own entry to show right/wrong + points.
+        "results": {
+          ".write": "auth != null && newData.parent().child('hostUid').val() === auth.uid"
+        },
+
+        // Answers, grouped by the global question index.
+        "answers": {
+          "$qIndex": {
+            "$uid": {
+              // A player may write ONLY their own answer, and only ONCE
+              // (!data.exists() blocks changing it after the fact).
+              ".write": "auth != null && $uid === auth.uid && !data.exists()",
+              ".validate": "newData.hasChildren(['choice', 'time'])",
+              "choice": {
+                ".validate": "newData.isNumber()"
+              },
+              "time": {
+                // Must be the Firebase server timestamp (now), so nobody can
+                // backdate an answer to fake a faster time.
+                ".validate": "newData.val() === now"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

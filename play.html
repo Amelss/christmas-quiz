@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz — Play</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="play">
+  <header class="topbar">
+    <span class="brand">🎉 Quiz</span>
+    <span id="meBadge" class="pin-badge hidden"></span>
+  </header>
+
+  <main>
+    <!-- JOIN -->
+    <section id="screen-join" class="screen">
+      <h1>Join the game</h1>
+      <input id="pinInput" class="field" inputmode="numeric" maxlength="6" placeholder="Game PIN" />
+      <input id="nameInput" class="field" maxlength="20" placeholder="Your name" />
+      <button id="joinBtn" class="btn big">Join</button>
+      <p id="joinErr" class="err"></p>
+    </section>
+
+    <!-- WAITING -->
+    <section id="screen-wait" class="screen hidden">
+      <h1 id="waitMsg">You're in!</h1>
+      <p id="waitSub">Waiting for the host to start…</p>
+    </section>
+
+    <!-- ANSWER -->
+    <section id="screen-answer" class="screen hidden">
+      <p id="a-progress" class="q-meta"></p>
+      <h2 id="a-question" class="q-text-sm"></h2>
+      <div id="a-options" class="options phone"></div>
+    </section>
+
+    <!-- LOCKED IN -->
+    <section id="screen-locked" class="screen hidden">
+      <h1>Answer locked in ✅</h1>
+      <p>Eyes on the big screen…</p>
+    </section>
+
+    <!-- RESULT (right / wrong) -->
+    <section id="screen-result" class="screen hidden">
+      <div id="res-card" class="result-card">
+        <h1 id="res-head"></h1>
+        <p id="res-points"></p>
+        <p id="res-total"></p>
+      </div>
+    </section>
+
+    <!-- STANDING (round leaderboard / final) -->
+    <section id="screen-standing" class="screen hidden">
+      <h1 id="st-head"></h1>
+      <p id="st-sub"></p>
+    </section>
+  </main>
+
+  <script type="module" src="/src/play.ts"></script>
+</body>
+</html>

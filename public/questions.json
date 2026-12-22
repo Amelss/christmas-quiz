@@ -1,0 +1,200 @@
+{
+  "title": "Christmas Games Night Quiz",
+  "rounds": [
+    {
+      "name": "Round 1 — General Knowledge 🎄",
+      "questions": [
+        {
+          "q": "In which country did the modern Christmas tree tradition originate?",
+          "options": ["Germany", "Norway", "USA", "France"],
+          "answer": 0
+        },
+        {
+          "q": "What is the capital of Australia?",
+          "options": ["Sydney", "Canberra", "Melbourne", "Perth"],
+          "answer": 1
+        },
+        {
+          "q": "How many reindeer pull Santa's sleigh in the song, not counting Rudolph?",
+          "options": ["6", "8", "10", "12"],
+          "answer": 1
+        },
+        {
+          "q": "What is the largest planet in our solar system?",
+          "options": ["Earth", "Jupiter", "Saturn", "Neptune"],
+          "answer": 1
+        },
+        {
+          "q": "What is the smallest planet in our solar system?",
+          "options": ["Mercury", "Mars", "Pluto", "Venus"],
+          "answer": 0
+        },
+        {
+          "q": "Which gas do plants absorb from the atmosphere?",
+          "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"],
+          "answer": 1
+        },
+        {
+          "q": "Which plant are you traditionally meant to kiss under at Christmas?",
+          "options": ["Holly", "Mistletoe", "Ivy", "Fir"],
+          "answer": 1
+        },
+        {
+          "q": "What is the chemical symbol for gold?",
+          "options": ["Go", "Au", "Gd", "Ag"],
+          "answer": 1
+        },
+        {
+          "q": "Which country gifts the giant Christmas tree in London's Trafalgar Square each year?",
+          "options": ["Norway", "Sweden", "Canada", "Germany"],
+          "answer": 0
+        },
+        {
+          "q": "What is the hardest naturally occurring substance on Earth?",
+          "options": ["Gold", "Diamond", "Iron", "Quartz"],
+          "answer": 1
+        },
+        {
+          "q": "Which ocean is the largest?",
+          "options": ["Atlantic", "Indian", "Pacific", "Arctic"],
+          "answer": 2
+        },
+        {
+          "q": "What is the first name of the miserly Scrooge in \"A Christmas Carol\"?",
+          "options": ["Ebenezer", "Jacob", "Bob", "Tobias"],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "name": "Round 2 — Music 🎵",
+      "questions": [
+        {
+          "q": "Who had a 1994 worldwide hit with \"All I Want for Christmas Is You\"?",
+          "options": ["Mariah Carey", "Whitney Houston", "Celine Dion", "Madonna"],
+          "answer": 0
+        },
+        {
+          "q": "Which American superstar is known as the \"King of Pop\"?",
+          "options": ["Elvis Presley", "Michael Jackson", "Prince", "James Brown"],
+          "answer": 1
+        },
+        {
+          "q": "Which Jamaican reggae legend is behind \"No Woman, No Cry\"?",
+          "options": ["Bob Marley", "Jimmy Cliff", "Shaggy", "Sean Paul"],
+          "answer": 0
+        },
+        {
+          "q": "The \"Queen of Soul,\" famous for \"Respect,\" was which singer?",
+          "options": ["Tina Turner", "Aretha Franklin", "Diana Ross", "Gladys Knight"],
+          "answer": 1
+        },
+        {
+          "q": "Which artist released the acclaimed 2016 album \"Lemonade\"?",
+          "options": ["Rihanna", "Beyoncé", "Alicia Keys", "Nicki Minaj"],
+          "answer": 1
+        },
+        {
+          "q": "Who sang the 1992 version of \"I Will Always Love You\" from The Bodyguard?",
+          "options": ["Whitney Houston", "Mariah Carey", "Celine Dion", "Toni Braxton"],
+          "answer": 0
+        },
+        {
+          "q": "Which guitarist is famous for \"Purple Haze\" and his Woodstock performance?",
+          "options": ["Chuck Berry", "Jimi Hendrix", "B.B. King", "Prince"],
+          "answer": 1
+        },
+        {
+          "q": "Who was the lead singer of The Supremes?",
+          "options": ["Diana Ross", "Donna Summer", "Gladys Knight", "Patti LaBelle"],
+          "answer": 0
+        },
+        {
+          "q": "Which band released the 1984 Christmas hit \"Last Christmas\"?",
+          "options": ["Wham!", "Band Aid", "Queen", "Mud"],
+          "answer": 0
+        },
+        {
+          "q": "Which instrument has 88 keys?",
+          "options": ["Guitar", "Piano", "Harp", "Accordion"],
+          "answer": 1
+        },
+        {
+          "q": "Which Motown singer-songwriter recorded the 1972 hit \"Superstition\"?",
+          "options": ["Stevie Wonder", "Ray Charles", "Lionel Richie", "Smokey Robinson"],
+          "answer": 0
+        },
+        {
+          "q": "Which Motown legend recorded the 1971 classic \"What's Going On\"?",
+          "options": ["Marvin Gaye", "Lionel Richie", "Smokey Robinson", "Otis Redding"],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "name": "Round 3 — Food & Drink 🍽️",
+      "questions": [
+        {
+          "q": "Which small green vegetable is a traditional (and divisive) part of UK Christmas dinner?",
+          "options": ["Peas", "Brussels sprouts", "Broccoli", "Spinach"],
+          "answer": 1
+        },
+        {
+          "q": "What is the main ingredient in guacamole?",
+          "options": ["Tomato", "Avocado", "Lime", "Pepper"],
+          "answer": 1
+        },
+        {
+          "q": "What meat is most traditionally served for Christmas dinner in the UK and US?",
+          "options": ["Turkey", "Beef", "Lamb", "Pork"],
+          "answer": 0
+        },
+        {
+          "q": "Which country is the origin of sushi?",
+          "options": ["China", "Japan", "Thailand", "Korea"],
+          "answer": 1
+        },
+        {
+          "q": "What flavour is a traditional candy cane?",
+          "options": ["Peppermint", "Cinnamon", "Lemon", "Aniseed"],
+          "answer": 0
+        },
+        {
+          "q": "What spirit is the base of a traditional mojito?",
+          "options": ["Vodka", "Rum", "Gin", "Tequila"],
+          "answer": 1
+        },
+        {
+          "q": "Panettone, a sweet bread eaten at Christmas, originates from which country?",
+          "options": ["Italy", "France", "Germany", "Spain"],
+          "answer": 0
+        },
+        {
+          "q": "Feta cheese traditionally comes from which country?",
+          "options": ["Italy", "Greece", "France", "Spain"],
+          "answer": 1
+        },
+        {
+          "q": "Which nut is traditionally roasted and sold on the streets at Christmas?",
+          "options": ["Chestnuts", "Walnuts", "Almonds", "Hazelnuts"],
+          "answer": 0
+        },
+        {
+          "q": "Which spice, harvested from a crocus flower, is the world's most expensive by weight?",
+          "options": ["Saffron", "Vanilla", "Cardamom", "Cinnamon"],
+          "answer": 0
+        },
+        {
+          "q": "Which fruit is traditionally used to make cider?",
+          "options": ["Grapes", "Apples", "Pears", "Berries"],
+          "answer": 1
+        },
+        {
+          "q": "Which country produces the most coffee in the world?",
+          "options": ["Brazil", "Colombia", "Ethiopia", "Vietnam"],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

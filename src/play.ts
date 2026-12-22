@@ -1,0 +1,192 @@
+// play.ts — runs on each phone. Players read the state the host publishes and
+// react: join, answer once, then see their own ✅/❌ result after each question.
+
+import { db, ref, set, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
+import { escapeHtml, rankPlayers } from "./common";
+import type { GameState, Player, AnswerRecord, ResultRecord } from "./types";
+
+const SHAPES = ["▲", "◆", "●", "■"] as const;
+
+function el<T extends HTMLElement = HTMLElement>(id: string): T {
+  const e = document.getElementById(id);
+  if (!e) throw new Error(`Missing #${id}`);
+  return e as T;
+}
+function show(name: string): void {
+  document.querySelectorAll<HTMLElement>(".screen").forEach((s) => s.classList.add("hidden"));
+  el(`screen-${name}`).classList.remove("hidden");
+}
+
+let uid = "";
+let pin = "";
+let myName = "";
+let curQIndex = -1; // which question the UI is set up for
+let myAnswer: number | null = null; // the choice submitted for curQIndex
+let answerUnsub: (() => void) | null = null;
+
+init();
+
+function init(): void {
+  el("joinBtn").addEventListener("click", () => void join());
+  // Prefill from a previous session (refresh keeps uid → keeps score).
+  el<HTMLInputElement>("pinInput").value = localStorage.getItem("quizPin") || "";
+  el<HTMLInputElement>("nameInput").value = localStorage.getItem("quizName") || "";
+}
+
+async function join(): Promise<void> {
+  const p = el<HTMLInputElement>("pinInput").value.trim();
+  const n = el<HTMLInputElement>("nameInput").value.trim();
+  el("joinErr").textContent = "";
+  if (!/^\d{6}$/.test(p)) {
+    el("joinErr").textContent = "Enter the 6-digit PIN.";
+    return;
+  }
+  if (!n) {
+    el("joinErr").textContent = "Enter a name.";
+    return;
+  }
+
+  uid = (await ensureSignedIn()).uid;
+  if (!(await get(ref(db, `games/${p}/hostUid`))).exists()) {
+    el("joinErr").textContent = "No game with that PIN.";
+    return;
+  }
+  pin = p;
+  myName = n.slice(0, 20);
+  localStorage.setItem("quizPin", pin);
+  localStorage.setItem("quizName", myName);
+
+  await update(ref(db, `games/${pin}/players/${uid}`), { name: myName });
+  el("meBadge").textContent = myName;
+  el("meBadge").classList.remove("hidden");
+  watchGame();
+}
+
+// A single listener on state drives every screen change.
+function watchGame(): void {
+  onValue(ref(db, `games/${pin}/state`), (snap) =>
+    render((snap.val() as GameState | null) ?? ({} as GameState))
+  );
+}
+
+function render(state: GameState): void {
+  const phase = state.phase || "lobby";
+  if (phase === "question") {
+    if (state.qIndex !== curQIndex) {
+      curQIndex = state.qIndex;
+      myAnswer = null;
+      watchMyAnswer(curQIndex);
+    }
+    renderQuestion(state);
+  } else if (phase === "reveal") {
+    void renderResult(state);
+  } else if (phase === "leaderboard") {
+    void renderStanding("Round complete!", false);
+  } else if (phase === "podium") {
+    void renderStanding("🏆 Final results", true);
+  } else {
+    el("waitMsg").textContent = "You're in!";
+    el("waitSub").textContent = "Waiting for the host to start…";
+    show("wait");
+  }
+}
+
+// Know if we've already answered this question (e.g. after a refresh).
+function watchMyAnswer(i: number): void {
+  if (answerUnsub) answerUnsub();
+  answerUnsub = onValue(ref(db, `games/${pin}/answers/${i}/${uid}`), (snap) => {
+    const v = snap.val() as AnswerRecord | null;
+    if (v) {
+      myAnswer = v.choice;
+      if (!el("screen-answer").classList.contains("hidden")) show("locked");
+    }
+  });
+}
+
+function renderQuestion(state: GameState): void {
+  if (myAnswer != null) {
+    show("locked");
+    return;
+  }
+  el("a-progress").textContent = `${state.roundName || ""} · Q${(state.qInRound ?? 0) + 1}/${
+    state.totalInRound ?? ""
+  }`;
+  el("a-question").textContent = state.question || "";
+  const opts = state.options || [];
+  el("a-options").innerHTML = opts
+    .map(
+      (o, idx) =>
+        `<button class="opt opt-${idx}" data-i="${idx}"><span class="shape">${SHAPES[idx]}</span>${escapeHtml(
+          o
+        )}</button>`
+    )
+    .join("");
+  el("a-options")
+    .querySelectorAll<HTMLButtonElement>("button")
+    .forEach((b) => b.addEventListener("click", () => void submitAnswer(Number(b.dataset.i))));
+  show("answer");
+}
+
+async function submitAnswer(choice: number): Promise<void> {
+  if (myAnswer != null) return;
+  myAnswer = choice; // optimistic: lock the UI immediately
+  show("locked");
+  try {
+    // serverTimestamp() → the rules require time === now, so nobody can
+    // backdate an answer to look faster.
+    await set(ref(db, `games/${pin}/answers/${curQIndex}/${uid}`), {
+      choice,
+      time: serverTimestamp(),
+    });
+  } catch {
+    // Most likely already answered; stay locked.
+  }
+}
+
+async function renderResult(state: GameState): Promise<void> {
+  const i = state.qIndex;
+  const [res, me] = await Promise.all([
+    get(ref(db, `games/${pin}/results/${i}/${uid}`)).then((s) => s.val() as ResultRecord | null),
+    get(ref(db, `games/${pin}/players/${uid}`)).then(
+      (s) => (s.val() as Player | null) ?? ({ name: "" } as Player)
+    ),
+  ]);
+  const card = el("res-card");
+  if (!res) {
+    card.className = "result-card wrong";
+    el("res-head").textContent = "⏰ Too slow!";
+    el("res-points").textContent = "No answer this time";
+  } else if (res.correct) {
+    card.className = "result-card right";
+    el("res-head").textContent = "✅ Correct!";
+    el("res-points").textContent = `+${res.gained} points`;
+  } else {
+    card.className = "result-card wrong";
+    el("res-head").textContent = "❌ Wrong";
+    el("res-points").textContent = "+0 points";
+  }
+  el("res-total").textContent = `Total: ${me.score || 0}`;
+  show("result");
+}
+
+async function renderStanding(head: string, isFinal: boolean): Promise<void> {
+  const players = rankPlayers(
+    (await get(ref(db, `games/${pin}/players`))).val() as Record<string, Player> | null
+  );
+  let place = 0;
+  let last: number | null = null;
+  players.forEach((p, idx) => {
+    if (p.score !== last) {
+      place = idx + 1;
+      last = p.score;
+    }
+    p.place = place;
+  });
+  const me = players.find((p) => p.uid === uid) ?? { uid, name: "", score: 0, place: 0 };
+  const suffix = ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[me.place ?? 0] || "th";
+  el("st-head").textContent = head;
+  el("st-sub").textContent = isFinal
+    ? `You finished ${me.place}${suffix} with ${me.score} points 🎉`
+    : `You're ${me.place}${suffix} with ${me.score} points — watch the big screen!`;
+  show("standing");
+}

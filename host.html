@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz Host</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="host">
+  <header class="topbar">
+    <span class="brand">🎉 Games Night Quiz</span>
+    <span id="pinBadge" class="pin-badge hidden">PIN <strong id="pin"></strong></span>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section id="screen-start" class="screen">
+      <h1>Host a game</h1>
+      <p>This screen goes on the TV. Players join from their phones.</p>
+      <button id="createBtn" class="btn big" disabled>Loading questions…</button>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="screen-lobby" class="screen hidden">
+      <h1>Join on your phone</h1>
+      <p class="join-hint">Open <strong>play.html</strong> and enter PIN <strong id="pinBig"></strong></p>
+      <div id="players" class="chips"></div>
+      <button id="startBtn" class="btn big" disabled>Waiting for players…</button>
+    </section>
+
+    <!-- QUESTION -->
+    <section id="screen-question" class="screen hidden">
+      <div class="q-meta"><span id="q-round"></span><span id="q-progress"></span></div>
+      <h1 id="q-text" class="q-text"></h1>
+      <div id="q-timer" class="timer"></div>
+      <div id="q-options" class="options"></div>
+      <div class="q-foot">
+        <span id="q-answered"></span>
+        <button id="skipBtn" class="btn ghost">Reveal now</button>
+      </div>
+    </section>
+
+    <!-- REVEAL -->
+    <section id="screen-reveal" class="screen hidden">
+      <div class="q-meta"><span id="r-round"></span></div>
+      <h1 id="r-text" class="q-text"></h1>
+      <div id="r-options" class="options"></div>
+      <button id="r-next" class="btn big">Next</button>
+    </section>
+
+    <!-- ROUND LEADERBOARD -->
+    <section id="screen-leaderboard" class="screen hidden">
+      <h1 id="lb-title">Leaderboard</h1>
+      <ol id="lb-list" class="leaderboard"></ol>
+      <button id="lb-next" class="btn big">Next round</button>
+    </section>
+
+    <!-- PODIUM -->
+    <section id="screen-podium" class="screen hidden">
+      <h1>🏆 Final Results</h1>
+      <div id="podium" class="podium"></div>
+      <ol id="podium-rest" class="leaderboard"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="/src/host.ts"></script>
+</body>
+</html>

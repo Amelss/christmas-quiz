@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Local Claude Code settings (may contain machine-specific config/tokens)
+.claude/settings.local.json
