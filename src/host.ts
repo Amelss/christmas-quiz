@@ -2,6 +2,7 @@
 // publishes each question, auto-checks answers, writes scores, and drives
 // every phase change. The person hosting just clicks Next and reads aloud.
 
+import "./snow";
 import { db, ref, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
 import { SCORING, scoreAnswer, generatePin, rankPlayers, escapeHtml, shuffle } from "./common";
 import type { Quiz, FlatQuestion, Player, AnswerRecord, RankedPlayer } from "./types";
@@ -61,7 +62,7 @@ async function loadQuestions(): Promise<void> {
   const data = (await res.json()) as Quiz;
   title = data.title || "Quiz";
   const brand = document.querySelector<HTMLElement>(".brand");
-  if (brand) brand.textContent = "🎉 " + title;
+  if (brand) brand.textContent = "🎄 " + title;
 
   flat = [];
   data.rounds.forEach((r, ri) => {

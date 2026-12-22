@@ -1,6 +1,7 @@
 // play.ts — runs on each phone. Players read the state the host publishes and
 // react: join, answer once, then see their own ✅/❌ result after each question.
 
+import "./snow";
 import { db, ref, set, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
 import { escapeHtml, rankPlayers } from "./common";
 import type { GameState, Player, AnswerRecord, ResultRecord } from "./types";

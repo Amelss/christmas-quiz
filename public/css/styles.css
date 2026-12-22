@@ -1,12 +1,15 @@
 :root {
-  --bg: #1b124a;
-  --bg2: #2d1e6b;
+  --bg: #0c3b2a;   /* deep pine green */
+  --bg2: #06231a;  /* darker pine     */
   --ink: #1a1a2e;
   --muted: #6b6b80;
-  --o0: #e2403b; /* red triangle   */
-  --o1: #1368ce; /* blue diamond   */
-  --o2: #c99700; /* yellow circle  */
-  --o3: #26890c; /* green square   */
+  --gold: #e8b923;
+  --red: #c62828;
+  --green: #2e7d32;
+  --o0: #c62828; /* red triangle  */
+  --o1: #1565c0; /* blue diamond  */
+  --o2: #c99700; /* gold circle   */
+  --o3: #2e7d32; /* green square  */
 }
 
 * { box-sizing: border-box; }
@@ -35,7 +38,18 @@ h1 { margin: 0; font-size: clamp(28px, 5vw, 52px); }
 
 /* ---------- HOST (TV) ---------- */
 body.host { background: linear-gradient(160deg, var(--bg), var(--bg2)); color: #fff; min-height: 100vh; }
-.pin-badge { background: #fff; color: var(--ink); padding: 6px 12px; border-radius: 10px; }
+.brand { color: var(--gold); }
+body.host .btn.big { background: var(--red); color: #fff; }
+
+/* Big PIN shown in the lobby */
+.pin-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pin-label { text-transform: uppercase; letter-spacing: 3px; font-weight: 700; font-size: 16px; color: var(--gold); opacity: .9; }
+.pin-code {
+  font-size: clamp(56px, 13vw, 132px); font-weight: 900; letter-spacing: 10px;
+  color: var(--gold); line-height: 1; text-shadow: 0 3px 0 rgba(0, 0, 0, .35);
+}
+
+.pin-badge { background: var(--gold); color: #3a2a00; padding: 6px 12px; border-radius: 10px; }
 .pin-badge strong, .join-hint strong { font-size: 1.25em; letter-spacing: 2px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 900px; }
@@ -87,14 +101,15 @@ body.host { background: linear-gradient(160deg, var(--bg), var(--bg2)); color: #
 .place-1 { transform: translateY(-16px); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 
 /* ---------- PLAY (phone) ---------- */
-body.play { background: #f3f3f8; color: var(--ink); min-height: 100vh; }
-body.play .topbar { background: var(--bg); color: #fff; }
+body.play { background: linear-gradient(160deg, var(--bg), var(--bg2)); color: #fff; min-height: 100vh; }
+body.play .topbar { background: rgba(0, 0, 0, .25); color: #fff; }
 
 .field {
   width: min(360px, 90vw); padding: 14px; font-size: 18px;
   border: 2px solid #ccc; border-radius: 12px; text-align: center;
+  background: #fff; color: var(--ink);
 }
-body.play .btn.big { background: var(--o1); color: #fff; }
+body.play .btn.big { background: var(--red); color: #fff; }
 .err { color: #d11; min-height: 20px; margin: 0; }
 
 .q-text-sm { font-size: clamp(20px, 5vw, 28px); max-width: 600px; margin: 0; }
@@ -106,3 +121,16 @@ body.play .btn.big { background: var(--o1); color: #fff; }
 .result-card.wrong { background: var(--o0); }
 .result-card h1 { font-size: 40px; }
 .result-card p { font-size: 20px; margin: 6px 0; font-weight: 700; }
+
+/* ---------- Falling snow ---------- */
+.snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.snow .flake {
+  position: absolute; top: -8vh; color: #fff; user-select: none;
+  animation: snowfall linear infinite; will-change: transform;
+}
+@keyframes snowfall {
+  0%   { transform: translateY(-8vh) translateX(0) rotate(0deg); }
+  100% { transform: translateY(112vh) translateX(28px) rotate(300deg); }
+}
+/* Keep page content above the snow layer */
+.topbar, main { position: relative; z-index: 1; }

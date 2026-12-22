@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quiz Host</title>
+  <title>The Big Christmas Quiz — Host</title>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body class="host">
   <header class="topbar">
-    <span class="brand">🎉 Games Night Quiz</span>
+    <span class="brand">🎄 The Big Christmas Quiz</span>
     <span id="pinBadge" class="pin-badge hidden">PIN <strong id="pin"></strong></span>
   </header>
 
@@ -22,8 +22,12 @@
 
     <!-- LOBBY -->
     <section id="screen-lobby" class="screen hidden">
+      <div class="pin-hero">
+        <span class="pin-label">Game PIN</span>
+        <span class="pin-code" id="pinBig"></span>
+      </div>
       <h1>Join on your phone</h1>
-      <p class="join-hint">Open <strong>play.html</strong> and enter PIN <strong id="pinBig"></strong></p>
+      <p class="join-hint">Open <strong>play.html</strong> and type the PIN above</p>
       <div id="players" class="chips"></div>
       <button id="startBtn" class="btn big" disabled>Waiting for players…</button>
     </section>
