@@ -70,14 +70,14 @@
       "name": "Round 2 — Music 🎵",
       "questions": [
         {
-          "q": "Who had a 1994 worldwide hit with \"All I Want for Christmas Is You\"?",
-          "options": ["Mariah Carey", "Whitney Houston", "Celine Dion", "Madonna"],
+          "q": "Which of these is Ed Sheeran's best-selling single?",
+          "options": ["Shape of You", "Perfect", "Thinking Out Loud", "Castle on the Hill"],
           "answer": 0
         },
         {
-          "q": "Which American superstar is known as the \"King of Pop\"?",
-          "options": ["Elvis Presley", "Michael Jackson", "Prince", "James Brown"],
-          "answer": 1
+          "q": "This 2008 hit is famous for its black-and-white, single-take dance video that got parodied everywhere. Which Beyoncé song is it?",
+          "options": ["Single Ladies", "Halo", "Crazy in Love", "Run the World (Girls)"],
+          "answer": 0
         },
         {
           "q": "Which Jamaican reggae legend is behind \"No Woman, No Cry\"?",
@@ -85,28 +85,13 @@
           "answer": 0
         },
         {
-          "q": "The \"Queen of Soul,\" famous for \"Respect,\" was which singer?",
-          "options": ["Tina Turner", "Aretha Franklin", "Diana Ross", "Gladys Knight"],
-          "answer": 1
-        },
-        {
-          "q": "Which artist released the acclaimed 2016 album \"Lemonade\"?",
-          "options": ["Rihanna", "Beyoncé", "Alicia Keys", "Nicki Minaj"],
-          "answer": 1
-        },
-        {
-          "q": "Who sang the 1992 version of \"I Will Always Love You\" from The Bodyguard?",
-          "options": ["Whitney Houston", "Mariah Carey", "Celine Dion", "Toni Braxton"],
+          "q": "Which of these is Whitney Houston's best-selling single?",
+          "options": ["I Will Always Love You", "I Wanna Dance with Somebody", "Greatest Love of All", "How Will I Know"],
           "answer": 0
         },
         {
-          "q": "Which guitarist is famous for \"Purple Haze\" and his Woodstock performance?",
-          "options": ["Chuck Berry", "Jimi Hendrix", "B.B. King", "Prince"],
-          "answer": 1
-        },
-        {
-          "q": "Who was the lead singer of The Supremes?",
-          "options": ["Diana Ross", "Donna Summer", "Gladys Knight", "Patti LaBelle"],
+          "q": "Aretha Franklin turned this 1967 cover into a feminist and civil-rights anthem, spelling out one word in the chorus. Name the song.",
+          "options": ["Respect", "Think", "Chain of Fools", "A Natural Woman"],
           "answer": 0
         },
         {
@@ -115,13 +100,28 @@
           "answer": 0
         },
         {
-          "q": "Which instrument has 88 keys?",
-          "options": ["Guitar", "Piano", "Harp", "Accordion"],
-          "answer": 1
+          "q": "Which of these is Michael Jackson's best-selling single?",
+          "options": ["Billie Jean", "Thriller", "Beat It", "Smooth Criminal"],
+          "answer": 0
         },
         {
-          "q": "Which Motown singer-songwriter recorded the 1972 hit \"Superstition\"?",
-          "options": ["Stevie Wonder", "Ray Charles", "Lionel Richie", "Smokey Robinson"],
+          "q": "This 1984 Sade jazz-pop classic describes a slick, globe-trotting charmer. Name the song.",
+          "options": ["Smooth Operator", "No Ordinary Love", "Your Love Is King", "By Your Side"],
+          "answer": 0
+        },
+        {
+          "q": "Which guitarist is famous for \"Purple Haze\" and his Woodstock performance?",
+          "options": ["Jimi Hendrix", "Chuck Berry", "B.B. King", "Prince"],
+          "answer": 0
+        },
+        {
+          "q": "Which of these is Mariah Carey's best-selling single?",
+          "options": ["All I Want for Christmas Is You", "We Belong Together", "Hero", "Fantasy"],
+          "answer": 0
+        },
+        {
+          "q": "This 1981 Journey rock anthem about holding onto hope is a karaoke and sports-arena staple. Name the song.",
+          "options": ["Don't Stop Believin'", "Livin' on a Prayer", "Sweet Child o' Mine", "More Than a Feeling"],
           "answer": 0
         },
         {
