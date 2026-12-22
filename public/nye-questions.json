@@ -19,8 +19,16 @@
     {
       "name": "Round 2 — Music 2026 🎵",
       "questions": [
-        { "q": "PLACEHOLDER — 2026 music question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
-        { "q": "PLACEHOLDER — 2026 music question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+        { "q": "Which British soul-pop star had the UK's biggest song of 2026 with 'Man I Need'?", "options": ["Olivia Dean", "RAYE", "Jorja Smith", "Celeste"], "answer": 0 },
+        { "q": "A flirty 2026 global smash took its one-word title from the Korean word for 'apartment' — and a drinking game. Which duo recorded it?", "options": ["Rosé & Bruno Mars", "Jennie & Bruno Mars", "Lisa & The Weeknd", "Rosé & Mark Ronson"], "answer": 0 },
+        { "q": "Which superstar both headlined the 2026 Super Bowl halftime show and won Album of the Year at that year's Grammys?", "options": ["Bad Bunny", "The Weeknd", "Drake", "Doja Cat"], "answer": 0 },
+        { "q": "A 2022 song about looking back on youth in Chicago, 'End of Beginning', became Spotify's most-streamed track of 2026. It's by 'Djo' — the musical alias of which actor?", "options": ["Joe Keery", "Finn Wolfhard", "Jacob Elordi", "Charlie Heaton"], "answer": 0 },
+        { "q": "Which breakout girl group was named Spotify's first-ever 'Global Breakthrough Artist' of 2026 after passing 3 billion streams?", "options": ["KATSEYE", "XG", "FLO", "VCHA"], "answer": 0 },
+        { "q": "The 2026 Grammy Song of the Year is widely read as being about dating someone with a famous ex. Which artist co-wrote and sang it with her brother?", "options": ["Billie Eilish", "Gracie Abrams", "Olivia Rodrigo", "Lorde"], "answer": 0 },
+        { "q": "Which group returned in March 2026 with 'Arirang', their first full-group album after completing military service?", "options": ["BTS", "Seventeen", "Stray Kids", "EXO"], "answer": 0 },
+        { "q": "The official song of the 2026 FIFA World Cup, 'Dai Dai', paired Shakira with which Afrobeats superstar?", "options": ["Burna Boy", "Wizkid", "Davido", "Rema"], "answer": 0 },
+        { "q": "Whose 2026 chart run included the singles 'The Fate of Ophelia' and 'Opalite'?", "options": ["Taylor Swift", "Sabrina Carpenter", "Ariana Grande", "Lana Del Rey"], "answer": 0 },
+        { "q": "Which Geordie singer-songwriter spent the most weeks at UK #1 in 2026 with 'Rein Me In'?", "options": ["Sam Fender", "Lewis Capaldi", "George Ezra", "Dermot Kennedy"], "answer": 0 }
       ]
     },
     {
