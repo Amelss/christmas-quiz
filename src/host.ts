@@ -115,9 +115,11 @@ async function createGame(testMode: boolean): Promise<void> {
   el("pinBig").textContent = pin;
   el("joinUrl").textContent = location.host; // the address guests type on their phones
 
-  // QR shortcut to the join page (URL only — players still type the PIN).
+  // QR shortcut to the join page with this game's PIN pre-filled, so players
+  // just add their name. The PIN stays dynamic (a fresh QR per game); play.ts
+  // guards against a stale QR pointing at a finished game.
   const qr = qrcode(0, "M");
-  qr.addData(`${location.origin}/play.html`);
+  qr.addData(`${location.origin}/play.html?pin=${pin}`);
   qr.make();
   el<HTMLImageElement>("qr").src = qr.createDataURL(8, 2);
   el("pinBadge").classList.remove("hidden");

@@ -29,9 +29,33 @@ init();
 
 function init(): void {
   el("joinBtn").addEventListener("click", () => void join());
-  // Prefill from a previous session (refresh keeps uid → keeps score).
-  el<HTMLInputElement>("pinInput").value = localStorage.getItem("quizPin") || "";
   el<HTMLInputElement>("nameInput").value = localStorage.getItem("quizName") || "";
+  // A QR scan lands here with ?pin=NNNNNN — pre-fill it so players only add a
+  // name. Otherwise restore the last PIN (refresh keeps uid → keeps score).
+  const scanned = new URLSearchParams(location.search).get("pin");
+  if (scanned && /^\d{6}$/.test(scanned)) {
+    el<HTMLInputElement>("pinInput").value = scanned;
+    el<HTMLInputElement>("nameInput").focus();
+    void previewScannedGame(scanned);
+  } else {
+    el<HTMLInputElement>("pinInput").value = localStorage.getItem("quizPin") || "";
+  }
+}
+
+// Early, best-effort check for a scanned PIN: if the QR is stale (no game, or a
+// finished one), say so now instead of letting them join a dead game.
+async function previewScannedGame(p: string): Promise<void> {
+  try {
+    await ensureSignedIn();
+    const state = (await get(ref(db, `games/${p}/state`))).val() as GameState | null;
+    if (!state) {
+      el("joinErr").textContent = "That QR isn't for a live game — check the PIN on screen.";
+    } else if (state.phase === "podium") {
+      el("joinErr").textContent = "That game has finished — check the PIN on screen.";
+    }
+  } catch {
+    /* ignore — join() validates again before committing */
+  }
 }
 
 async function join(): Promise<void> {
@@ -48,8 +72,13 @@ async function join(): Promise<void> {
   }
 
   uid = (await ensureSignedIn()).uid;
-  if (!(await get(ref(db, `games/${p}/hostUid`))).exists()) {
+  const state = (await get(ref(db, `games/${p}/state`))).val() as GameState | null;
+  if (!state) {
     el("joinErr").textContent = "No game with that PIN.";
+    return;
+  }
+  if (state.phase === "podium") {
+    el("joinErr").textContent = "That game has already finished.";
     return;
   }
   pin = p;
