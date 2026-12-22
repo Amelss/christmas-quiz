@@ -4,7 +4,7 @@
 
 import "./snow";
 import { db, ref, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
-import { SCORING, scoreAnswer, generatePin, rankPlayers, escapeHtml, shuffle } from "./common";
+import { SCORING, scoreAnswer, generatePin, rankPlayers, escapeHtml, shuffle, fmt } from "./common";
 import type { Quiz, FlatQuestion, Player, AnswerRecord, RankedPlayer } from "./types";
 import qrcode from "qrcode-generator";
 
@@ -290,7 +290,7 @@ async function showLeaderboard(): Promise<void> {
         : `<span class="rank">${place}</span>`;
       return `<li${medal ? ` class="top-${place}"` : ""}>${rank}<span class="who">${escapeHtml(
         p.name
-      )}</span><span class="pts">${p.score}</span></li>`;
+      )}</span><span class="pts">${fmt(p.score)}</span></li>`;
     })
     .join("");
   el("lb-next").textContent = last ? "Show podium 🏆" : "Next round →";
@@ -327,7 +327,7 @@ async function showPodium(): Promise<void> {
       (p) =>
         `<div class="podium-card place-${p.place}"><div class="medal">${
           medals[p.place ?? 0] || ""
-        }</div><div class="who">${escapeHtml(p.name)}</div><div class="pts">${p.score} pts</div></div>`
+        }</div><div class="who">${escapeHtml(p.name)}</div><div class="pts">${fmt(p.score)} pts</div></div>`
     )
     .join("");
   el("podium-rest").innerHTML = rest
@@ -335,7 +335,7 @@ async function showPodium(): Promise<void> {
       (p) =>
         `<li><span class="rank">${p.place}</span><span class="who">${escapeHtml(
           p.name
-        )}</span><span class="pts">${p.score}</span></li>`
+        )}</span><span class="pts">${fmt(p.score)}</span></li>`
     )
     .join("");
   show("podium");

@@ -57,3 +57,8 @@ export function escapeHtml(s: string): string {
   };
   return String(s).replace(/[&<>"']/g, (c) => map[c]);
 }
+
+// Format a score with thousands separators: 1000 → "1,000".
+export function fmt(n: number): string {
+  return Math.round(n || 0).toLocaleString("en-US");
+}

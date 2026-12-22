@@ -3,7 +3,7 @@
 
 import "./snow";
 import { db, ref, set, get, update, onValue, serverTimestamp, ensureSignedIn } from "./firebase";
-import { escapeHtml, rankPlayers } from "./common";
+import { escapeHtml, rankPlayers, fmt } from "./common";
 import type { GameState, Player, AnswerRecord, ResultRecord } from "./types";
 
 const SHAPES = ["▲", "◆", "●", "■"] as const;
@@ -34,6 +34,7 @@ let myName = "";
 let curQIndex = -1; // which question the UI is set up for
 let myAnswer: number | null = null; // the choice submitted for curQIndex
 let answerUnsub: (() => void) | null = null;
+let curPhase = "lobby"; // the phase the UI is currently showing
 
 init();
 
@@ -111,6 +112,7 @@ function watchGame(): void {
 
 function render(state: GameState): void {
   const phase = state.phase || "lobby";
+  curPhase = phase;
   if (phase === "question") {
     if (state.qIndex !== curQIndex) {
       curQIndex = state.qIndex;
@@ -169,7 +171,9 @@ function renderQuestion(state: GameState): void {
 }
 
 async function submitAnswer(choice: number): Promise<void> {
-  if (myAnswer != null) return;
+  // Ignore a late tap once time's up and the host has moved on (reveal/etc.),
+  // so a stray tap can't flip the phone back to "locked in" off the result.
+  if (myAnswer != null || curPhase !== "question") return;
   myAnswer = choice; // optimistic: lock the UI immediately
   show("locked");
   try {
@@ -204,7 +208,7 @@ async function renderResult(state: GameState): Promise<void> {
   } else if (res.correct) {
     card.className = "result-card right";
     el("res-head").textContent = "✅ Correct!";
-    el("res-points").textContent = `+${res.gained} points`;
+    el("res-points").textContent = `+${fmt(res.gained)} points`;
   } else {
     card.className = "result-card wrong";
     el("res-head").textContent = "❌ Wrong";
@@ -216,7 +220,7 @@ async function renderResult(state: GameState): Promise<void> {
     typeof state.correctIndex === "number" ? opts[state.correctIndex] : "";
   el("res-answer").textContent = correctText ? `Answer: ${correctText}` : "";
   setImage("res-image", state.revealImage);
-  el("res-total").textContent = `Total: ${me.score || 0}`;
+  el("res-total").textContent = `Total: ${fmt(me.score || 0)}`;
   show("result");
 }
 
@@ -240,7 +244,7 @@ async function renderStanding(head: string, isFinal: boolean): Promise<void> {
   el("st-medal").textContent = medals[me.place ?? 0] || "";
   el("st-head").textContent = head;
   el("st-sub").textContent = isFinal
-    ? `You finished ${me.place}${suffix} with ${me.score} points 🎉`
-    : `You're ${me.place}${suffix} with ${me.score} points — watch the big screen!`;
+    ? `You finished ${me.place}${suffix} with ${fmt(me.score)} points 🎉`
+    : `You're ${me.place}${suffix} with ${fmt(me.score)} points — watch the big screen!`;
   show("standing");
 }
