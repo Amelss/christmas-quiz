@@ -49,8 +49,16 @@
     {
       "name": "Round 4 — Pop Culture 2026 🎬",
       "questions": [
-        { "q": "PLACEHOLDER — 2026 pop culture question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
-        { "q": "PLACEHOLDER — 2026 pop culture question", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+        { "q": "Who did he marry in 2026?", "image": "people/travis-kelce.jpg", "options": ["Taylor Swift", "Blake Lively", "Brittany Mahomes", "Ariana Grande"], "answer": 0 },
+        { "q": "Who did she marry in 2026?", "image": "people/dua-lipa.jpg", "options": ["Callum Turner", "Paul Mescal", "Jacob Elordi", "Josh O'Connor"], "answer": 0 },
+        { "q": "He finally married his long-time partner in 2026 — who is she?", "image": "people/cristiano-ronaldo.jpg", "options": ["Georgina Rodríguez", "Irina Shayk", "Antonela Roccuzzo", "Shakira"], "answer": 0 },
+        { "q": "He won the 2026 Best Actor Oscar for playing twins in which vampire film?", "image": "people/michael-b-jordan.jpg", "options": ["Sinners", "Nosferatu", "Blade", "Dracula"], "answer": 0 },
+        { "q": "She won the 2026 Best Actress Oscar for playing Shakespeare's wife in which film?", "image": "people/jessie-buckley.jpg", "options": ["Hamnet", "Wicked: For Good", "Maria", "Nosferatu"], "answer": 0 },
+        { "q": "His 2026 film became the top-grossing superhero movie — which one?", "image": "people/tom-holland.jpg", "options": ["Spider-Man: Brand New Day", "Superman", "The Batman II", "Fantastic Four: First Steps"], "answer": 0 },
+        { "q": "Which awards ceremony did he host in March 2026?", "image": "people/conan-obrien.jpg", "options": ["The Oscars", "The Emmys", "The Golden Globes", "The Grammys"], "answer": 0 },
+        { "q": "He leads which hit 2026 hospital drama?", "image": "people/noah-wyle.jpg", "options": ["The Pitt", "The Resident", "New Amsterdam", "Grey's Anatomy"], "answer": 0 },
+        { "q": "She starred in the 2026 final season of which Netflix megahit?", "image": "people/millie-bobby-brown.png", "options": ["Stranger Things", "Wednesday", "Squid Game", "The Crown"], "answer": 0 },
+        { "q": "He had a surprise role in which blockbuster 2026 epic?", "image": "people/elliot-page.jpg", "options": ["The Odyssey", "Avatar: Fire and Ash", "Dune: Part Three", "Wicked: For Good"], "answer": 0 }
       ]
     },
     {
