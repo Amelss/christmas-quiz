@@ -14,8 +14,13 @@ const isHost =
   new URLSearchParams(location.search).has("host") || location.hash === "#host";
 
 if (isHost) {
-  const hostLink = document.getElementById("hostLink");
-  if (hostLink) hostLink.style.display = "inline-block";
+  const hostLink = document.getElementById("hostLink") as HTMLAnchorElement | null;
+  if (hostLink) {
+    hostLink.style.display = "inline-block";
+    // Carry the ?round=N testing shortcut through to the host page.
+    const round = new URLSearchParams(location.search).get("round");
+    if (round) hostLink.href = "/host.html?round=" + encodeURIComponent(round);
+  }
   const sub = document.getElementById("landing-sub");
   if (sub) sub.textContent = "Host view — put the game on the TV, or join on your phone.";
 }
