@@ -6,7 +6,7 @@
       "questions": [
         { "q": "After Keir Starmer resigned, who became UK Prime Minister in 2026?", "options": ["Andy Burnham", "Wes Streeting", "Rachel Reeves", "Angela Rayner"], "answer": 0 },
         { "q": "Which baby monkey went viral worldwide in 2026, famous for cuddling a stuffed IKEA orangutan?", "options": ["Punch", "Moo Deng", "Pesto", "Jimothy"], "answer": 0 },
-        { "q": "England reached the 2026 World Cup semi-final — who knocked them out with a late comeback?", "options": ["Argentina", "Spain", "France", "Brazil"], "answer": 0 },
+        { "q": "England reached the 2026 World Cup semi-final, but who knocked them out with a late comeback?", "options": ["Argentina", "Spain", "France", "Brazil"], "answer": 0 },
         { "q": "Who became the youngest-ever Formula 1 World Champion in 2026?", "options": ["Kimi Antonelli", "Lando Norris", "Oscar Piastri", "Max Verstappen"], "answer": 0 },
         { "q": "Who won the 2026 Wimbledon men's singles title?", "options": ["Jannik Sinner", "Carlos Alcaraz", "Alexander Zverev", "Novak Djokovic"], "answer": 0 },
         { "q": "Which England right-back starred at the 2026 World Cup before a £30m move from Tottenham to Inter Milan?", "options": ["Djed Spence", "Marc Guéhi", "Trent Alexander-Arnold", "Levi Colwill"], "answer": 0 },
@@ -20,9 +20,9 @@
       "name": "Round 2 — Music 2026 🎵",
       "questions": [
         { "q": "Which British soul-pop star had the UK's biggest song of 2026 with 'Man I Need'?", "options": ["Olivia Dean", "RAYE", "Jorja Smith", "Celeste"], "answer": 0 },
-        { "q": "A flirty 2026 global smash took its one-word title from the Korean word for 'apartment' — and a drinking game. Which duo recorded it?", "options": ["Rosé & Bruno Mars", "Jennie & Bruno Mars", "Lisa & The Weeknd", "Rosé & Mark Ronson"], "answer": 0 },
+        { "q": "A flirty 2026 global smash took its one-word title from the Korean word for 'apartment', also a drinking game. Which duo recorded it?", "options": ["Rosé & Bruno Mars", "Jennie & Bruno Mars", "Lisa & The Weeknd", "Rosé & Mark Ronson"], "answer": 0 },
         { "q": "Which superstar both headlined the 2026 Super Bowl halftime show and won Album of the Year at that year's Grammys?", "options": ["Bad Bunny", "The Weeknd", "Drake", "Doja Cat"], "answer": 0 },
-        { "q": "A 2022 song about looking back on youth in Chicago, 'End of Beginning', became Spotify's most-streamed track of 2026. It's by 'Djo' — the musical alias of which actor?", "options": ["Joe Keery", "Finn Wolfhard", "Jacob Elordi", "Charlie Heaton"], "answer": 0 },
+        { "q": "A 2022 song about looking back on youth in Chicago, 'End of Beginning', became Spotify's most-streamed track of 2026. It's by 'Djo', the musical alias of which actor?", "options": ["Joe Keery", "Finn Wolfhard", "Jacob Elordi", "Charlie Heaton"], "answer": 0 },
         { "q": "Which breakout girl group was named Spotify's first-ever 'Global Breakthrough Artist' of 2026 after passing 3 billion streams?", "options": ["KATSEYE", "XG", "FLO", "VCHA"], "answer": 0 },
         { "q": "The 2026 Grammy Song of the Year is widely read as being about dating someone with a famous ex. Which artist co-wrote and sang it with her brother?", "options": ["Billie Eilish", "Gracie Abrams", "Olivia Rodrigo", "Lorde"], "answer": 0 },
         { "q": "Which group returned in March 2026 with 'Arirang', their first full-group album after completing military service?", "options": ["BTS", "Seventeen", "Stray Kids", "EXO"], "answer": 0 },
@@ -51,10 +51,10 @@
       "questions": [
         { "q": "Who did he marry in 2026?", "image": "people/travis-kelce.jpg", "options": ["Taylor Swift", "Blake Lively", "Brittany Mahomes", "Ariana Grande"], "answer": 0 },
         { "q": "Who did she marry in 2026?", "image": "people/dua-lipa.jpg", "options": ["Callum Turner", "Paul Mescal", "Jacob Elordi", "Josh O'Connor"], "answer": 0 },
-        { "q": "He finally married his long-time partner in 2026 — who is she?", "image": "people/cristiano-ronaldo.jpg", "options": ["Georgina Rodríguez", "Irina Shayk", "Antonela Roccuzzo", "Shakira"], "answer": 0 },
+        { "q": "He finally married his long-time partner in 2026. Who is she?", "image": "people/cristiano-ronaldo.jpg", "options": ["Georgina Rodríguez", "Irina Shayk", "Antonela Roccuzzo", "Shakira"], "answer": 0 },
         { "q": "He won the 2026 Best Actor Oscar for playing twins in which vampire film?", "image": "people/michael-b-jordan.jpg", "options": ["Sinners", "Nosferatu", "Blade", "Dracula"], "answer": 0 },
         { "q": "She won the 2026 Best Actress Oscar for playing Shakespeare's wife in which film?", "image": "people/jessie-buckley.jpg", "options": ["Hamnet", "Wicked: For Good", "Maria", "Nosferatu"], "answer": 0 },
-        { "q": "His 2026 film became the top-grossing superhero movie — which one?", "image": "people/tom-holland.jpg", "options": ["Spider-Man: Brand New Day", "Superman", "The Batman II", "Fantastic Four: First Steps"], "answer": 0 },
+        { "q": "His 2026 film became the top-grossing superhero movie. Which one?", "image": "people/tom-holland.jpg", "options": ["Spider-Man: Brand New Day", "Superman", "The Batman II", "Fantastic Four: First Steps"], "answer": 0 },
         { "q": "Which awards ceremony did he host in March 2026?", "image": "people/conan-obrien.jpg", "options": ["The Oscars", "The Emmys", "The Golden Globes", "The Grammys"], "answer": 0 },
         { "q": "He leads which hit 2026 hospital drama?", "image": "people/noah-wyle.jpg", "options": ["The Pitt", "The Resident", "New Amsterdam", "Grey's Anatomy"], "answer": 0 },
         { "q": "She starred in the 2026 final season of which Netflix megahit?", "image": "people/millie-bobby-brown.png", "options": ["Stranger Things", "Wednesday", "Squid Game", "The Crown"], "answer": 0 },
@@ -64,15 +64,15 @@
     {
       "name": "Round 5 — Things Only Girls Would Know 💅",
       "questions": [
-        { "q": "This star's beauty brand — whose Peptide Lip Treatment stayed sold out in 2026 — is called?", "image": "people/hailey-bieber.jpg", "options": ["Rhode", "Rare Beauty", "Summer Fridays", "Saie"], "answer": 0 },
-        { "q": "This was 2026's 'it' shade — which yellow is it?", "image": "shades/butter-yellow.svg", "options": ["Butter yellow", "Pastel yellow", "Light yellow", "Yellow"], "answer": 0 },
+        { "q": "What is this star's hugely popular 2026 beauty brand called?", "image": "people/hailey-bieber.jpg", "options": ["Rhode", "Rare Beauty", "Summer Fridays", "Saie"], "answer": 0 },
+        { "q": "This was 2026's 'it' shade. Which yellow is it?", "image": "shades/butter-yellow.svg", "options": ["Butter yellow", "Pastel yellow", "Light yellow", "Yellow"], "answer": 0 },
         { "q": "In 2026 skincare, which ingredient was hailed as 'the new retinol'?", "options": ["Peptides", "Caffeine", "Charcoal", "Collagen"], "answer": 0 },
         { "q": "Which 2026 beauty aesthetic do these emojis spell?", "image": "shades/emoji-clean-girl.svg", "options": ["Clean girl", "Mob wife", "That girl", "Soft girl"], "answer": 0 },
         { "q": "Name this couple who won Love Island 2026.", "image": "people/love-island-winners.jpg", "options": ["Lorenzo & Julia", "Jasmine & Kavan", "Angelista & Simba", "Ciaran & Samie"], "answer": 0 },
         { "q": "Which viral 2026 aesthetic do these emojis spell?", "image": "shades/emoji-coastal-cowgirl.svg", "options": ["Coastal cowgirl", "Mob wife", "Coquette", "Blokette"], "answer": 0 },
         { "q": "Which jagged-toothed blind-box plush became 2026's must-have bag charm?", "options": ["Labubu", "Sonny Angel", "Smiski", "Jellycat"], "answer": 0 },
         { "q": "Name this US pop star, one of 2026's biggest breakouts.", "image": "people/chappell-roan.jpg", "options": ["Chappell Roan", "Reneé Rapp", "Gracie Abrams", "Sabrina Carpenter"], "answer": 0 },
-        { "q": "Olandria (pictured) helped make viral the blush technique at the heart of 2026's Patrick Ta vs Painted by Esther row — what's it called?", "image": "people/olandria.jpg", "options": ["Transition blush", "Draping", "Baking", "Contouring"], "answer": 0 },
+        { "q": "Olandria (pictured) helped make viral the makeup technique behind 2026's Patrick Ta vs Painted by Esther row. What's it called?", "image": "people/olandria.jpg", "options": ["Transition blush", "Draping", "Baking", "Contouring"], "answer": 0 },
         { "q": "Olivia Rodrigo spent 2026 on which sold-out tour?", "options": ["Unraveled", "Guts", "Sour", "Eras"], "answer": 0 }
       ]
     }
