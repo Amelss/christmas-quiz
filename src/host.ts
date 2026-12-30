@@ -87,10 +87,23 @@ async function init(): Promise<void> {
       if (qz) void createGame(qz);
     })
   );
-  el("startBtn").addEventListener("click", () => startQuestion(0));
+  el("startBtn").addEventListener("click", () => startQuestion(startIndexForRound()));
   el("skipBtn").addEventListener("click", () => revealQuestion(currentIndex));
   el("r-next").addEventListener("click", advanceFromReveal);
   el("lb-next").addEventListener("click", advanceFromLeaderboard);
+}
+
+// Testing shortcut: add ?round=N to the host URL (1-based) to start the game at
+// that round, skipping the earlier ones — handy for checking a single round.
+// No param (or an invalid one) starts at the first question as normal. This only
+// changes where the host begins; players are unaffected.
+function startIndexForRound(): number {
+  const raw = new URLSearchParams(location.search).get("round");
+  if (!raw) return 0;
+  const r = parseInt(raw, 10) - 1;
+  if (!Number.isFinite(r) || r <= 0) return 0;
+  const idx = flat.findIndex((q) => q.round === r);
+  return idx < 0 ? 0 : idx;
 }
 
 // Load questions.json and flatten rounds → one list with a global index.
