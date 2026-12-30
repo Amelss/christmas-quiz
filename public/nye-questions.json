@@ -67,7 +67,7 @@
         { "q": "What is this star's hugely popular 2026 beauty brand called?", "image": "people/hailey-bieber.jpg", "options": ["Rhode", "Rare Beauty", "Summer Fridays", "Saie"], "answer": 0 },
         { "q": "This was 2026's 'it' shade. Which yellow is it?", "image": "shades/butter-yellow.svg", "options": ["Butter yellow", "Pastel yellow", "Light yellow", "Yellow"], "answer": 0 },
         { "q": "In 2026 skincare, which ingredient was hailed as 'the new retinol'?", "options": ["Peptides", "Caffeine", "Charcoal", "Collagen"], "answer": 0 },
-        { "q": "Which 2026 beauty aesthetic do these emojis spell?", "image": "shades/emoji-clean-girl.svg", "options": ["Clean girl", "Mob wife", "That girl", "Soft girl"], "answer": 0 },
+        { "q": "These emojis spell the once-everywhere beauty look that was declared 'over' in 2026 for a softer, no-makeup vibe. What is it?", "image": "shades/emoji-clean-girl.svg", "options": ["Clean girl", "Mob wife", "That girl", "Soft girl"], "answer": 0 },
         { "q": "Name this couple who won Love Island 2026.", "image": "people/love-island-winners.jpg", "options": ["Lorenzo & Julia", "Jasmine & Kavan", "Angelista & Simba", "Ciaran & Samie"], "answer": 0 },
         { "q": "Which viral 2026 aesthetic do these emojis spell?", "image": "shades/emoji-coastal-cowgirl.svg", "options": ["Coastal cowgirl", "Mob wife", "Coquette", "Blokette"], "answer": 0 },
         { "q": "Which jagged-toothed blind-box plush became 2026's must-have bag charm?", "options": ["Labubu", "Sonny Angel", "Smiski", "Jellycat"], "answer": 0 },
