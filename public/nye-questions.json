@@ -64,8 +64,16 @@
     {
       "name": "Round 5 — Things Only Girls Would Know 💅",
       "questions": [
-        { "q": "PLACEHOLDER — curated by the host", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 },
-        { "q": "PLACEHOLDER — curated by the host", "options": ["Answer", "Wrong 1", "Wrong 2", "Wrong 3"], "answer": 0 }
+        { "q": "Hailey Bieber's brand — whose Peptide Lip Treatment stayed sold out in 2026 — is called?", "options": ["Rhode", "Rare Beauty", "Summer Fridays", "Saie"], "answer": 0 },
+        { "q": "This was 2026's 'it' shade — which yellow is it?", "image": "shades/butter-yellow.svg", "options": ["Butter yellow", "Mustard", "Lemon", "Honey"], "answer": 0 },
+        { "q": "In 2026 skincare, which ingredient was hailed as 'the new retinol'?", "options": ["Peptides", "Caffeine", "Charcoal", "Collagen"], "answer": 0 },
+        { "q": "🧼 👧 — which 2026 beauty aesthetic do these emojis spell?", "options": ["Clean girl", "Mob wife", "That girl", "Soft girl"], "answer": 0 },
+        { "q": "Name the couple who won Love Island 2026.", "image": "people/love-island-winners.jpg", "options": ["Lorenzo & Julia", "Jasmine & Kavan", "Angelista & Simba", "Ciaran & Samie"], "answer": 0 },
+        { "q": "🤠 🌊 — which viral 2026 aesthetic do these emojis spell?", "options": ["Coastal cowgirl", "Mob wife", "Coquette", "Blokette"], "answer": 0 },
+        { "q": "Which jagged-toothed blind-box plush became 2026's must-have bag charm?", "options": ["Labubu", "Sonny Angel", "Smiski", "Jellycat"], "answer": 0 },
+        { "q": "Name this US pop star, one of 2026's biggest breakouts.", "image": "people/chappell-roan.jpg", "options": ["Chappell Roan", "Reneé Rapp", "Gracie Abrams", "Sabrina Carpenter"], "answer": 0 },
+        { "q": "Which sun-kissed, radiant skin look led 2026?", "options": ["Mediterranean glow", "Glass skin", "Strawberry girl", "Latte makeup"], "answer": 0 },
+        { "q": "Olivia Rodrigo spent 2026 on which sold-out tour?", "options": ["Unraveled", "Guts", "Sour", "Eras"], "answer": 0 }
       ]
     }
   ]
